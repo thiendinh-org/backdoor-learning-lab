@@ -134,10 +134,14 @@ def accuracy(model, loader, device, target=None):
     return {'value': correct / total, 'numerator': correct, 'denominator': total}
 
 
-def train(model, loader, validation, cfg, device, epochs, lr):
+def train(model, loader, validation, cfg, device, epochs, lr, patience=None):
+    # Disabled by default so historical runs retain their original behavior.
+    if patience is not None and (type(patience) is not int or patience < 1):
+        raise ValueError('patience must be a positive integer or None')
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.CrossEntropyLoss()
     best, best_state, history = -1.0, None, []
+    stale_epochs = 0
     for epoch in range(epochs):
         model.train()
         loss_sum = count = 0
@@ -154,6 +158,11 @@ def train(model, loader, validation, cfg, device, epochs, lr):
         if score > best:
             best = score
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            stale_epochs = 0
+        else:
+            stale_epochs += 1
+            if patience is not None and stale_epochs >= patience:
+                break
     model.load_state_dict(best_state)
     return history
 
@@ -174,6 +183,9 @@ def main():
     assert 0 <= cfg['target'] < 43 and 1 <= cfg['patch_size'] <= 32
     assert 0 <= cfg['poison_fraction'] <= 1 and 0 < cfg['validation_fraction'] < 1 and 0 < cfg['defense_fraction'] < 1
     assert cfg['epochs'] > 0 and cfg['defense_epochs'] > 0 and cfg['batch_size'] > 0
+    patience = cfg.get('defense_patience')
+    if patience is not None and (type(patience) is not int or patience < 1):
+        raise ValueError('defense_patience must be a positive integer or null')
     random.seed(cfg['seed']); np.random.seed(cfg['seed']); torch.manual_seed(cfg['seed'])
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(cfg['seed'])
@@ -204,7 +216,8 @@ def main():
             model = CNN().to(device)
         history = train(model, ds[name], ds['validation'], cfg, device,
                         cfg['defense_epochs'] if name == 'defense' else cfg['epochs'],
-                        cfg['defense_lr'] if name == 'defense' else cfg['lr'])
+                        cfg['defense_lr'] if name == 'defense' else cfg['lr'],
+                        patience=cfg.get('defense_patience') if name == 'defense' else None)
         torch.save(model.state_dict(), out / f'{name}.pt')
         (out / f'{name}-history.json').write_text(json.dumps(history, indent=2), encoding='utf8')
         ca = accuracy(model, ds['test'], device)
