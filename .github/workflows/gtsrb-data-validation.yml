@@ -4,6 +4,7 @@ on:
     branches: [codex/ba26-ba27-gtsrb-validation]
     paths:
       - .github/workflows/gtsrb-data-validation.yml
+      - scripts/audit_gtsrb_dataset.py
   workflow_dispatch:
 permissions:
   contents: read
