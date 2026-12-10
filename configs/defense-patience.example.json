@@ -1,0 +1,15 @@
+{
+  "data_dir": "data",
+  "seed": 42,
+  "validation_fraction": 0.2,
+  "defense_fraction": 0.1,
+  "poison_fraction": 0.1,
+  "target": 0,
+  "patch_size": 4,
+  "batch_size": 128,
+  "epochs": 20,
+  "lr": 0.001,
+  "defense_epochs": 5,
+  "defense_lr": 0.0001,
+  "defense_patience": 3
+}
