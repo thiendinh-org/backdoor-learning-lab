@@ -16,7 +16,7 @@ GTSRB 43 lớp; ảnh RGB 32×32; CNN nhỏ; trigger patch cố định; BadNets
 
 - Phân chia train/validation từ tập train chính thức theo lớp, seed cố định; tập test chính thức chỉ dùng đánh giá cuối. Không dùng test để chọn epoch, tham số hoặc trigger. Kiểm tra trùng ảnh và rò rỉ theo chuỗi cảnh khi metadata cho phép.
 - Đề xuất chia theo track train/validation/defense xấp xỉ 70/20/10, seed 42; chọn mô hình theo CA validation. Dành một tập con sạch, tin cậy tách khỏi dữ liệu dùng train mô hình backdoor để fine-tune; ghi số lượng và phân bố từng lớp. Không dùng validation/test để fine-tune.
-- Đề xuất trigger patch trắng 3×3 ở góc dưới phải trên ảnh 32×32, áp dụng trước chuẩn hóa; target class 0; poison rate 10% của tập train tấn công. Chỉ chọn ảnh non-target để gắn trigger và đổi nhãn sang target; lưu seed, chỉ số mẫu và mẫu minh họa.
+- Đề xuất trigger patch trắng 4×4 ở góc dưới phải trên ảnh 32×32, áp dụng trước chuẩn hóa; target class 0; poison rate 10% của tập train tấn công. Chỉ chọn ảnh non-target để gắn trigger và đổi nhãn sang target; lưu seed, chỉ số mẫu và mẫu minh họa.
 - Ba điều kiện: CNN huấn luyện sạch; CNN cùng kiến trúc và cấu hình huấn luyện trên tập bị poisoning; checkpoint backdoor sau clean fine-tuning. Xác định learning rate, epochs, batch size và quy tắc chọn checkpoint trong config trước khi chạy.
 - CA = số dự đoán đúng / tổng số ảnh test sạch. ASR = số ảnh test có nhãn gốc khác target mà sau khi gắn trigger được dự đoán thành target / tổng số ảnh test có nhãn gốc khác target. Báo cáo mẫu số; tính CA và ASR cho cả ba mô hình.
 - Chạy tối thiểu ba seed nếu tài nguyên cho phép; lưu từng kết quả cùng trung bình và độ lệch chuẩn. Nếu chỉ chạy một seed, nêu rõ hạn chế, không kết luận về độ ổn định.

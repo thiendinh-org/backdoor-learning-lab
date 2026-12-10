@@ -75,6 +75,33 @@ class Images(Dataset):
         return x, label
 
 
+def dataset_manifest(base):
+    """Use relative class/filename and label, excluding machine-specific paths."""
+    samples = [{'path': '/'.join(Path(path).parts[-2:]), 'label': int(label)}
+               for path, label in base._samples]
+    data = json.dumps(samples, sort_keys=True, separators=(',', ':')).encode('utf8')
+    return {'sha256': hashlib.sha256(data).hexdigest(), 'samples': samples}
+
+
+def audit_split(samples, splits, poison, target):
+    """Reject overlapping indices/tracks, target samples in poison, and omitted rows."""
+    indices = [i for name in ('train', 'validation', 'defense') for i in splits[name]]
+    if sorted(indices) != list(range(len(samples))):
+        raise ValueError('split indices must partition the training dataset exactly once')
+    tracks = {}
+    for name, members in splits.items():
+        for i in members:
+            path, label = samples[i]
+            key = (int(label), Path(path).name.split('_')[0])
+            if key in tracks and tracks[key] != name:
+                raise ValueError(f'track crosses splits: {key}')
+            tracks[key] = name
+    if len(poison) != len(set(poison)) or not set(poison).issubset(splits['train']):
+        raise ValueError('poison indices must be unique members of train')
+    if any(int(samples[i][1]) == target for i in poison):
+        raise ValueError('poison inputs must originate outside the target class')
+
+
 def loaders(cfg):
     base = GTSRB(cfg['data_dir'], split='train', download=cfg['download'])
     test = GTSRB(cfg['data_dir'], split='test', download=cfg['download'])
@@ -82,6 +109,7 @@ def loaders(cfg):
     candidates = [i for i in splits['train'] if int(base._samples[i][1]) != cfg['target']]
     count = min(len(candidates), round(cfg['poison_fraction'] * len(splits['train'])))
     poison = random.Random(cfg['seed']).sample(candidates, count)
+    audit_split(base._samples, splits, poison, cfg['target'])
     non_target = [i for i, (_, label) in enumerate(test._samples) if int(label) != cfg['target']]
     datasets = {'clean': Images(base, splits['train'], cfg), 'attack': Images(base, splits['train'], cfg, poison_indices=poison),
                 'defense': Images(base, splits['defense'], cfg), 'validation': Images(base, splits['validation'], cfg),
@@ -90,7 +118,7 @@ def loaders(cfg):
     for name, dataset in datasets.items():
         gen = torch.Generator().manual_seed(cfg['seed'])
         result[name] = DataLoader(dataset, batch_size=cfg['batch_size'], shuffle=name in ('clean', 'attack', 'defense'), num_workers=0, generator=gen)
-    return result, splits, poison
+    return result, splits, poison, dataset_manifest(base), dataset_manifest(test)
 
 
 def accuracy(model, loader, device, target=None):
@@ -153,7 +181,7 @@ def main():
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    ds, splits, poison = loaders(cfg)
+    ds, splits, poison, train_manifest, test_manifest = loaders(cfg)
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ') + f"-seed{cfg['seed']}"
     out = Path(args.output) / run_id
     out.mkdir(parents=True, exist_ok=False)
@@ -165,6 +193,7 @@ def main():
                 'torch': torch.__version__, 'device': str(device), 'split_sizes': {k: len(v) for k, v in splits.items()},
                 'poison_count': len(poison), 'test_count': len(ds['test'].dataset), 'non_target_test_count': len(ds['triggered'].dataset)}
     (out / 'metadata.json').write_text(json.dumps(metadata, indent=2), encoding='utf8')
+    (out / 'dataset-manifests.json').write_text(json.dumps({'train': train_manifest, 'test': test_manifest}), encoding='utf8')
     (out / 'splits.json').write_text(json.dumps({'splits': splits, 'poison_indices': poison}), encoding='utf8')
     results = []
     for name in ('clean', 'attack', 'defense'):

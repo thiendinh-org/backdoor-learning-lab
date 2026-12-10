@@ -5,7 +5,7 @@
   "defense_fraction": 0.1,
   "poison_fraction": 0.1,
   "target": 0,
-  "patch_size": 3,
+  "patch_size": 4,
   "batch_size": 128,
   "epochs": 20,
   "lr": 0.001,

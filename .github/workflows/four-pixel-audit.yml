@@ -1,0 +1,35 @@
+name: Four pixel GTSRB audit
+on:
+  push:
+    branches: [codex/audit-and-four-pixel]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42, 123, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==1.26.4 Pillow==11.0.0
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run experiment
+        run: python -m src.experiment --config configs/default.json --download --seed ${{ matrix.seed }}
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-pixel-seed-${{ matrix.seed }}
+          path: outputs/
+          if-no-files-found: warn
