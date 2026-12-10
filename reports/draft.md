@@ -99,10 +99,10 @@ Clean và attack bắt đầu từ cùng seed khởi tạo và cấu hình huấ
 
 Với tập test sạch $T$, nhãn gốc $y_i$, dự đoán $f(x_i)$, lớp đích $t$ và phép gắn trigger $g$, hai chỉ số được định nghĩa:
 
-$
+$$
 \mathrm{CA}=\frac{\sum_{i\in T}\mathbf{1}[f(x_i)=y_i]}{|T|},\qquad
 \mathrm{ASR}=\frac{\sum_{i\in T:y_i\ne t}\mathbf{1}[f(g(x_i))=t]}{|\{i\in T:y_i\ne t\}|}.
-$
+$$
 
 CA đo khả năng phân loại trên test sạch. ASR đo tỷ lệ ảnh test có nhãn gốc khác target bị dự đoán thành target sau khi gắn patch; các ảnh có nhãn gốc bằng target bị loại khỏi mẫu số. Cả tử số và mẫu số được lưu. Ba seed 42, 123, 2026 được chọn trước; do seed thay đổi cả split và khởi tạo, biến thiên phản ánh cả hai nguồn.
 
