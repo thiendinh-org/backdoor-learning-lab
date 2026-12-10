@@ -37,11 +37,22 @@ def main():
     canvas = Image.new('RGB', (5 * 128, 154), 'white')
     draw = ImageDraw.Draw(canvas)
     samples = []
-    for i in range(5):
+    selected = []
+    seen_labels = set()
+    for i, original_index in enumerate(dataset.indices):
+        label = int(dataset.base._samples[original_index][1])
+        if label not in seen_labels:
+            selected.append(i)
+            seen_labels.add(label)
+            if len(selected) == 5:
+                break
+    if len(selected) != 5:
+        raise ValueError('need five distinct labels for sample illustration')
+    for position, i in enumerate(selected):
         tensor, label = dataset[i]
         image = Image.fromarray((tensor.permute(1, 2, 0).mul(255).round().byte().numpy())).resize((128, 128))
-        canvas.paste(image, (128 * i, 0))
-        draw.text((128 * i + 4, 132), f'label {int(label)}', fill='black')
+        canvas.paste(image, (128 * position, 0))
+        draw.text((128 * position + 4, 132), f'label {int(label)}', fill='black')
         samples.append({'dataset_index': i, 'label': int(label)})
     counts = {name: dict(sorted(collections.Counter(int(x['label']) for x in manifest['samples']).items()))
               for name, manifest in [('train', train_manifest), ('test', test_manifest)]}
