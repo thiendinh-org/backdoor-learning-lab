@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380"><rect width="720" height="380" fill="white"/><text x="30" y="34" font-family="sans-serif" font-size="20">GTSRB: CA và ASR trung bình (3 seed)</text><text x="30" y="59" font-family="sans-serif" font-size="13">Đơn vị: %, đường chuẩn từ 0 đến 100</text><text x="28" y="120" font-family="sans-serif" font-size="15">Clean</text><rect x="130" y="102" width="181.48" height="22" fill="#2563eb"/><text x="321.48" y="118" font-family="sans-serif" font-size="13">45.37%</text><rect x="130" y="129" width="0.76" height="22" fill="#ea580c"/><text x="140.76" y="145" font-family="sans-serif" font-size="13">0.19%</text><text x="28" y="202" font-family="sans-serif" font-size="15">Attack</text><rect x="130" y="184" width="188.12" height="22" fill="#2563eb"/><text x="328.12" y="200" font-family="sans-serif" font-size="13">47.03%</text><rect x="130" y="211" width="363.08" height="22" fill="#ea580c"/><text x="503.08" y="227" font-family="sans-serif" font-size="13">90.77%</text><text x="28" y="284" font-family="sans-serif" font-size="15">Defense</text><rect x="130" y="266" width="194.96" height="22" fill="#2563eb"/><text x="334.96000000000004" y="282" font-family="sans-serif" font-size="13">48.74%</text><rect x="130" y="293" width="359.76" height="22" fill="#ea580c"/><text x="499.76" y="309" font-family="sans-serif" font-size="13">89.94%</text><text x="130" y="355" fill="#2563eb" font-family="sans-serif" font-size="14">■ CA</text><text x="215" y="355" fill="#ea580c" font-family="sans-serif" font-size="14">■ ASR</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+<rect width="720" height="380" fill="white"/>
+<text x="30" y="34" font-family="sans-serif" font-size="20">GTSRB: CA and ASR mean (3 seeds)</text>
+<text x="30" y="59" font-family="sans-serif" font-size="13">Percent; baseline 0, scale 0–100</text>
+<text x="28" y="120" font-family="sans-serif" font-size="15">Clean</text>
+<rect x="130" y="102" width="181.46" height="22" fill="#2563eb"/>
+<text x="321.46" y="118" font-family="sans-serif" font-size="13">45.37%</text>
+<rect x="130" y="129" width="0.76" height="22" fill="#ea580c"/>
+<text x="140.76" y="145" font-family="sans-serif" font-size="13">0.19%</text>
+<text x="28" y="202" font-family="sans-serif" font-size="15">Attack</text>
+<rect x="130" y="184" width="188.12" height="22" fill="#2563eb"/>
+<text x="328.12" y="200" font-family="sans-serif" font-size="13">47.03%</text>
+<rect x="130" y="211" width="363.08" height="22" fill="#ea580c"/>
+<text x="503.08" y="227" font-family="sans-serif" font-size="13">90.77%</text>
+<text x="28" y="284" font-family="sans-serif" font-size="15">Defense</text>
+<rect x="130" y="266" width="194.94" height="22" fill="#2563eb"/>
+<text x="334.94" y="282" font-family="sans-serif" font-size="13">48.74%</text>
+<rect x="130" y="293" width="359.77" height="22" fill="#ea580c"/>
+<text x="499.77" y="309" font-family="sans-serif" font-size="13">89.94%</text>
+<text x="130" y="355" fill="#2563eb" font-family="sans-serif" font-size="14">CA</text>
+<text x="215" y="355" fill="#ea580c" font-family="sans-serif" font-size="14">ASR</text></svg>
