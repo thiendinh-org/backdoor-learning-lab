@@ -75,6 +75,10 @@ GTSRB train được chia theo track trong từng lớp thành các phần train
 
 Ảnh RGB được resize 32×32 và chuyển thành tensor [0,1]. CNN gồm ba lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra. Tối ưu Adam với learning rate 0,001 trong 20 epoch; fine-tuning dùng learning rate 0,0001 trong 5 epoch, batch size 128. Điều kiện attack chọn ngẫu nhiên các ảnh train non-target, gắn patch trắng 4×4 góc dưới phải (các kết quả cũ dùng 3×3 được báo riêng) và đổi nhãn sang target 0. Số lượng chọn bằng 10% kích thước train nếu đủ mẫu non-target. Mô hình clean và attack dùng cùng kiến trúc và cấu hình; defense bắt đầu từ checkpoint attack và chỉ dùng tập defense sạch. Từng giai đoạn chọn checkpoint theo CA validation. Các giá trị và lệnh cụ thể nằm trong cấu hình và README.
 
+![Kiến trúc CNN dùng trong thực nghiệm GTSRB](cnn-architecture.svg)
+
+Sơ đồ kiến trúc CNN: ảnh đầu vào 3×32×32 đi qua ba lớp tích chập và lớp tuyến tính tạo 43 logits. Đây là sơ đồ khối, không biểu diễn kích thước trung gian theo tỷ lệ.
+
 Cấu hình được dùng để lý giải kết quả, thay vì suy ngược từ các giá trị trên test:
 
 | Thành phần | Cấu hình run 4×4 |
@@ -90,6 +94,10 @@ Cấu hình được dùng để lý giải kết quả, thay vì suy ngược t
 Tập clean, attack, defense và validation phục vụ các vai trò khác nhau. Clean và attack dùng cùng tập chỉ số train nhưng khác phiên bản dữ liệu đầu vào tại các chỉ số được chọn poison. Defense dùng tập sạch tách riêng để cập nhật checkpoint attack; validation dùng đánh giá trong quá trình train và chọn checkpoint. Các ảnh test sạch và test được gắn trigger cùng bắt nguồn từ tập test chính thức, phục vụ hai phép đo khác nhau sau khi chọn checkpoint.
 
 ### 3.2. Phân chia, poisoning và checkpoint
+
+![Minh họa poisoning dirty-label và patch 4×4](poisoning-schematic.svg)
+
+Hình mô phỏng một ảnh non-target được gắn patch trắng 4×4 tại góc dưới phải và đổi nhãn train thành target 0; đây không phải ảnh GTSRB hay dự đoán thực nghiệm. Chỉ các ảnh được chọn để poisoning mới bị thay đổi.
 
 Trong mỗi lớp, các track được xáo bằng seed; các track được phân vào validation, defense và train, mỗi track chỉ thuộc một tập. Các tỷ lệ 20% validation và 10% defense áp dụng cho **số track**, không bảo đảm đúng tỷ lệ ảnh sau chia. Test chính thức không tham gia chia hay cập nhật tham số.
 
@@ -209,6 +217,10 @@ Run E2 mới dùng cùng commit và ba seed tại các mức 1%, 5%, 10%; không
 | 5% | 46,25 ± 3,50 | 87,20 ± 2,99 | 46,76 ± 2,37 | 85,44 ± 2,08 |
 | 10% | 47,19 ± 1,56 | 93,17 ± 2,88 | 47,50 ± 0,45 | 90,41 ± 1,36 |
 
+![CA và ASR theo tỷ lệ poisoning trong E2](e2-ratio.svg)
+
+CA và ASR trung bình ± độ lệch chuẩn mẫu của ba seed trong run E2 48582086394; dữ liệu từ `e2-per-run.csv`, tái tạo bằng `python -m scripts.plot_e2 reports/e2-per-run.csv reports/e2-ratio.svg`. Thanh SD có thể vượt ngoài 0–100%, đó là khoảng trung bình ± SD chứ không phải giá trị đo ngoài miền hợp lệ.
+
 Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức 1% biến thiên lớn giữa các seed (6,73–59,74%). Các con số là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập. Xem [bảng từng run, artifacts và giới hạn](results-e2-ratio.md); cần review chéo trước nghiệm thu.
 
 ### 4.6. Những kết luận không thể rút ra
@@ -250,3 +262,4 @@ Những mục này là đề xuất cho công việc tiếp theo, chưa phải k
 [5] B. Wu, H. Chen, M. Zhang, Z. Zhu, S. Wei, D. Yuan, C. Shen, *BackdoorBench: A Comprehensive Benchmark of Backdoor Learning*, NeurIPS Datasets and Benchmarks, 2022. https://doi.org/10.52202/068431-0766
 
 [6] A. Vassilev, A. Oprea, A. Fordyce, H. Anderson, X. Davies, M. Hamin, *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*, NIST AI 100-2e2025, 2025. https://doi.org/10.6028/NIST.AI.100-2e2025
+
