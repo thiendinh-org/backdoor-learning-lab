@@ -1,12 +1,10 @@
 # Nghiên cứu BadNets và clean fine-tuning trên GTSRB
 
-**Trạng thái:** Báo cáo đang chờ review chéo. Bảng 4×4 được tổng hợp từ CSV theo từng run; manifest và các chỉ số split đã được đối chiếu với artifacts. [Audit RGB riêng](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48493770891) kiểm tra ảnh trùng hoàn toàn; kết quả chưa xác nhận ảnh gần giống hoặc tính đúng đắn độc lập của nhãn. Cần review lại nguồn, số liệu và bản bàn giao trước khi nghiệm thu.
-
 ## Tóm tắt
 
-Báo cáo khảo sát một tấn công backdoor kiểu BadNets trên tập biển báo GTSRB và đánh giá clean fine-tuning như một phòng thủ cơ sở. CNN 43 lớp được huấn luyện trong ba điều kiện: sạch, dữ liệu train bị gắn patch trắng 4×4 và mô hình backdoor được fine-tune bằng tập sạch tách riêng. Với ba seed, clean accuracy (CA) trung bình của mô hình sạch là 45,43%; attack success rate (ASR) trung bình của mô hình tấn công là 93,47% và sau fine-tuning là 91,45%. Kết quả không cho thấy backdoor bị loại bỏ; CA sạch thấp, số seed hạn chế và chỉ một cấu hình tấn công làm giới hạn khả năng khái quát. Các số liệu này là của run 4×4, không phải run thăm dò 3×3 trước đó.
+Báo cáo khảo sát hành vi backdoor kiểu BadNets trên bài toán nhận dạng biển báo GTSRB và đánh giá clean fine-tuning bằng một tập dữ liệu sạch tách riêng. Mô hình CNN nhỏ (CNN-S) phân loại 43 nhóm biển báo. Trong thực nghiệm 4×4 ở tỷ lệ poisoning 10%, mô hình sạch đạt độ chính xác trên ảnh sạch (CA) trung bình 45,43% qua ba seed. Tỷ lệ ảnh có trigger bị dự đoán về lớp mục tiêu (ASR) là 0,37% với mô hình sạch, 93,47% với mô hình bị tấn công và 91,45% sau fine-tuning. ASR giảm trung bình 2,02 điểm phần trăm nhưng vẫn ở mức cao. Thực nghiệm thăm dò E2 trên CNN-S cho thấy ASR của mô hình bị tấn công lần lượt đạt 26,21%, 87,20% và 93,17% ở ba mức poisoning 1%, 5% và 10%. Kết quả được diễn giải trong phạm vi một kiến trúc, một trigger và một tập test đã sử dụng qua các đợt đánh giá.
 
-**Từ khóa:** backdoor, BadNets, GTSRB, clean fine-tuning, clean accuracy, attack success rate.
+**Từ khóa:** backdoor, BadNets, GTSRB, clean fine-tuning, CA, ASR.
 
 ## Chương 1. Tổng quan
 
@@ -20,11 +18,13 @@ Trong bối cảnh phân loại biển báo, sự khác biệt giữa sai số t
 
 ### 1.2. Mục tiêu, câu hỏi và phạm vi
 
-Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô hình đó sau clean fine-tuning. Theo Wiki, nghiên cứu đặt ba câu hỏi: RQ1 — backdoor ảnh hưởng dự đoán sạch và có trigger như thế nào? RQ2 — tỷ lệ poisoning ảnh hưởng CA/ASR ra sao? RQ3 — fine-tuning thay đổi CA/ASR như thế nào? Run lịch sử dùng tỷ lệ 10%; thí nghiệm E2 mới khảo sát ba tỷ lệ và chờ review. Phạm vi gồm một kiến trúc, một vị trí patch, một lớp mục tiêu và các tỷ lệ được khảo sát; do đó không đại diện mọi loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32; run 3×3 trước đó là kết quả thăm dò riêng.
+Nghiên cứu đánh giá một CNN-S trên ảnh biển báo GTSRB dưới ba điều kiện: huấn luyện sạch, huấn luyện với dữ liệu bị can thiệp theo BadNets và clean fine-tuning từ checkpoint của mô hình bị tấn công.
 
-RQ1 so sánh hành vi clean và attack trên ảnh sạch và có trigger, với baseline sạch làm đối chứng. RQ2 khảo sát thay đổi tỷ lệ poisoning trong các điều kiện được kiểm soát; E2 thăm dò ba mức và chờ review. RQ3 so sánh attack và defense theo cùng seed và cùng tập test, đồng thời xem xét từng seed thay vì chỉ nhìn một giá trị trung bình. Baseline sạch yếu giới hạn tính hữu dụng thực tế của mọi kết luận.
+- **RQ1.** Backdoor thay đổi hành vi dự đoán ra sao? So sánh CA và ASR của mô hình sạch với mô hình bị tấn công trong run 4×4 ở tỷ lệ poisoning 10%.
+- **RQ2.** CA và ASR thay đổi thế nào ở các mức poisoning 1%, 5% và 10%? Dùng thí nghiệm thăm dò E2 với ba seed ở mỗi mức.
+- **RQ3.** Clean fine-tuning thay đổi CA và ASR ra sao? So sánh checkpoint trước và sau phòng thủ theo từng seed.
 
-Giới hạn thực nghiệm là phân loại ảnh tĩnh đã resize, một target cố định, một patch và một CNN nhỏ. Thí nghiệm không đo tác động trên xe thật, không chứng minh an toàn vận hành và không kiểm tra năng lực chống mọi trigger, mọi tỷ lệ poisoning hay attacker biết trước chính xác defense. Tên lớp mục tiêu là chỉ số 0 trong GTSRB; các kết luận không phụ thuộc việc diễn giải tên biển báo khi chỉ xét chỉ số lớp.
+Phạm vi đánh giá gồm ảnh tĩnh, một kiến trúc CNN nhỏ, một kiểu trigger và một lớp đích. Số liệu từ run patch 3×3 thuộc đợt thăm dò riêng.
 
 ### 1.3. Đóng góp và bố cục
 
@@ -52,7 +52,7 @@ Phòng thủ giả định có tập ảnh sạch đáng tin cậy tách theo tr
 
 Ba khái niệm cần phân biệt là **vị trí trigger**, **lớp mục tiêu** và **tỷ lệ poisoning**. Vị trí xác định nơi patch được đặt trên ảnh; lớp mục tiêu là dự đoán mà attacker muốn gây ra; tỷ lệ poisoning mô tả quy mô mẫu bị thay đổi so với mẫu số đã định nghĩa. Trong thí nghiệm này patch trắng nằm ở góc dưới phải ảnh đã resize, target là 0, và tỷ lệ 10% lấy mẫu số là toàn bộ tập train của run, không phải chỉ số ảnh non-target. Các mẫu đã thuộc target không được chọn để poisoning.
 
-Clean fine-tuning, Fine-Pruning và Neural Cleanse có vai trò khác nhau trong báo cáo. Fine-tuning dùng dữ liệu sạch để cập nhật mô hình; Fine-Pruning kết hợp pruning và fine-tuning; Neural Cleanse là hướng phân tích trigger nghi ngờ và giảm thiểu [2], [4]. Nhóm không chạy Fine-Pruning hoặc Neural Cleanse trong bảng kết quả, do đó không thể suy ra phương pháp nào tốt hơn từ các số liệu này.
+Clean fine-tuning được chọn làm phương pháp phòng thủ cơ sở vì có thể áp dụng trực tiếp lên checkpoint đã huấn luyện với một tập sạch có nhãn. Phương pháp này cho phép đo ảnh hưởng của việc huấn luyện tiếp trong cùng kiến trúc.
 
 ### 2.4. Tổng quan phương pháp liên quan
 
@@ -87,7 +87,7 @@ Số ảnh sau phân chia train gốc ở seed 42: 18.600 train, 5.280 validatio
 
 ![Phân bố 43 lớp trong từng tập sau chia ở seed 42](split-class-distribution-42.svg)
 
-Phân bố theo lớp và theo tập train, validation, defense ở seed 42 của run 4×4 lịch sử. Đếm từ manifest nhãn và `splits.json` trong artifact run 48490946030; [CSV đếm theo lớp](split-class-counts-4x4.csv) được tạo lại bằng `scripts.plot_report_additional`. Đây không phải phân bố của tập test.
+Phân bố theo lớp và theo tập train, validation, defense ở seed 42 của đợt 4×4 ban đầu. Đếm từ manifest nhãn và `splits.json` trong artifact run 48490946030; [CSV đếm theo lớp](split-class-counts-4x4.csv) được tạo lại bằng `scripts.plot_report_additional`. Đây không phải phân bố của tập test.
 
 Ảnh RGB được resize 32×32 và chuyển thành tensor [0,1]. CNN gồm ba lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra. Tối ưu Adam với learning rate 0,001 trong 20 epoch; fine-tuning dùng learning rate 0,0001 trong 5 epoch, batch size 128. Điều kiện attack chọn ngẫu nhiên các ảnh train non-target, gắn patch trắng 4×4 góc dưới phải (các kết quả cũ dùng 3×3 được báo riêng) và đổi nhãn sang target 0. Số lượng chọn bằng 10% kích thước train nếu đủ mẫu non-target. Mô hình clean và attack dùng cùng kiến trúc và cấu hình; defense bắt đầu từ checkpoint attack và chỉ dùng tập defense sạch. Từng giai đoạn chọn checkpoint theo CA validation. Các giá trị và lệnh cụ thể nằm trong cấu hình và README.
 
@@ -159,17 +159,15 @@ Bên cạnh trung bình ba seed, báo cáo dùng độ lệch chuẩn mẫu đ�
 
 Trong các artifacts, chỉ số train, validation và defense không giao nhau; các mẫu được chọn poison thuộc train và có nhãn gốc non-target. Manifest lưu thứ tự đường dẫn và nhãn, giúp đối chiếu các chỉ số nhưng không băm nội dung ảnh. Audit RGB riêng không phát hiện ảnh giải mã trùng hoàn toàn giữa các tập, không loại trừ ảnh gần giống hoặc xác minh nhãn độc lập. Test chỉ dùng đánh giá cuối, không dùng chọn checkpoint; tránh chọn tham số theo quan sát test rồi xem lại cùng tập là đánh giá độc lập.
 
-### 3.5. Quy trình tái lập và đọc artifacts
+### 3.5. Thiết kế thăm dò theo tỷ lệ poisoning (E2)
 
-Sau khi cài môi trường theo [README](../README.md), có thể chạy từng seed với cấu hình trong repository:
+E2 gồm chín run, lấy từ ba mức 1%, 5%, 10% và ba seed 42, 123, 2026 tại mỗi mức. Các run dùng cùng commit `c9578f4`, cùng kiến trúc CNN-S, trigger, lớp đích và quy tắc chọn checkpoint theo CA validation. Với cùng một seed, các mức dùng cùng chỉ số chia dữ liệu. Mỗi run có 18.600 ảnh train, tương ứng 186, 930 và 1.860 ảnh được chọn tại ba mức. Thống kê E2 được tổng hợp riêng với run 4×4 ở tỷ lệ 10% trước đó.
 
-```bash
-python -m src.experiment --config configs/default.json --download --seed 42
-python -m src.experiment --config configs/default.json --seed 123
-python -m src.experiment --config configs/default.json --seed 2026
-```
+Tập test chính thức đã được dùng trong đợt trước. Trong E2, tập này phục vụ đánh giá sau khi chọn checkpoint trên validation. Vì tập test đã được quan sát, kết quả E2 được diễn giải như khảo sát thăm dò. Nguồn: [thiết kế E2](../configs/e2-preregistration.md), [CSV từng run](e2-per-run.csv) và [Actions run 48582086394](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48582086394).
 
-Các lệnh này bắt đầu thí nghiệm mới và có thể mất thời gian tải dữ liệu, huấn luyện; kết quả mới không được tự động xem là trùng khớp kết quả đã báo cáo. Để tái lập chính xác một run lịch sử cần kiểm tra commit, dependency, thiết bị, dữ liệu và seed trong metadata của run, không chỉ chạy nhánh mới nhất. Tên output chứa run ID; mỗi output có metadata, chỉ số split và poison, lịch sử theo epoch, checkpoint và metrics. Các tệp metrics, cấu hình và chỉ số cần được giữ cùng run ID khi tổng hợp.
+### 3.6. Hồ sơ tái lập và đọc artifacts
+
+Mỗi thí nghiệm được định danh theo run ID. Để đối chiếu đợt 4×4 ban đầu cần dùng đúng commit, phiên bản thư viện, thiết bị, dữ liệu và seed ghi trong metadata. Tên output chứa run ID; mỗi output có metadata, chỉ số split và poison, lịch sử theo epoch, checkpoint và metrics. Các tệp metrics, cấu hình và chỉ số cần được giữ cùng run ID khi tổng hợp.
 
 Khi kiểm chứng, trước hết đối chiếu `metadata.json` với config và commit, kiểm tra `splits.json` cùng manifest, rồi đối chiếu `metrics.csv` với số đúng/tổng số. Các checkpoint `clean.pt`, `attack.pt`, `defense.pt` cần được đọc trong đúng bối cảnh code và kiến trúc tương ứng. Artifact của GitHub Actions có thời hạn lưu; nếu không còn sẵn, không thể mặc định đã kiểm tra lại nội dung từ liên kết. Không đưa dataset hoặc checkpoint lớn vào repository chỉ để minh họa.
 
@@ -181,7 +179,7 @@ Ba run 4×4 thực hiện trên CPU với Python 3.11.18 và PyTorch 2.5.1, seed
 
 ![CA validation qua 20 epoch của clean và attack](training-validation-4x4.svg)
 
-CA trên validation sạch trong quá trình huấn luyện clean và attack của run 4×4 lịch sử, chia theo ba seed. Đây là giá trị validation theo epoch, không phải CA trên test. Checkpoint được chọn theo CA validation lớn nhất sau khi chạy đủ epoch.
+CA trên validation sạch trong quá trình huấn luyện clean và attack của đợt 4×4 ban đầu, chia theo ba seed. Đây là giá trị validation theo epoch, không phải CA trên test. Checkpoint được chọn theo CA validation lớn nhất sau khi chạy đủ epoch.
 
 ![Loss huấn luyện qua 20 epoch của clean và attack](training-loss-4x4.svg)
 
@@ -190,6 +188,8 @@ Loss train theo từng epoch và seed của cùng run 4×4. Train clean và atta
 ![CA validation trong năm epoch fine-tuning](defense-validation-4x4.svg)
 
 CA validation trong năm epoch clean fine-tuning của ba checkpoint attack. Trục tung được phóng theo miền quan sát để thấy biến động; đây không phải ASR hay hiệu quả defense trên test. Ba hình lịch sử trên được tạo từ [history-4x4.csv](history-4x4.csv), trích từ chín tệp history trong artifacts của run 48490946030; commit và run ID lưu theo từng dòng.
+
+Trên mô hình sạch, CA validation tốt nhất theo seed 42, 123 và 2026 lần lượt là **43,07% ở epoch 20**, **39,34% ở epoch 19** và **46,10% ở epoch 20**. Loss train giảm trong cả ba run, trong khi CA validation tốt nhất vẫn dưới 47% và xuất hiện gần cuối lịch huấn luyện. Kết quả cho thấy baseline yếu đã thể hiện trên validation. Để chẩn đoán thêm, nhóm đánh giá lại checkpoint sạch seed 42 trên đúng split đã lưu, dùng ảnh sạch và cùng tiền xử lý. Checkpoint đạt **73,76% trên train (13.719/18.600)** và **43,07% trên validation (2.274/5.280)**, chênh **30,69 điểm phần trăm**. Đây là kiểm tra suy luận trên checkpoint đã lưu, thực hiện trên CPU với PyTorch 2.14.1 và không dùng test. CA validation khớp log gốc. Xem [biên bản đo baseline](cnn-s-baseline-diagnostic.md) để đối chiếu checkpoint, mẫu số và môi trường. Kết quả cho thấy khoảng cách tổng quát hóa ở seed 42 và mô hình còn sai trên nhiều ảnh train. Kiểm tra một checkpoint chưa đủ để xác định nguyên nhân. Global average pooling về 1×1, tiền xử lý đầu vào và số epoch là các yếu tố có thể khảo sát riêng bằng validation.
 
 | Seed | Run ID | Mô hình | CA (%) | ASR (%) |
 | ---: | --- | --- | ---: | ---: |
@@ -223,9 +223,9 @@ Nhóm clean có ASR thấp hơn nhóm attack trong cả ba seed, phù hợp vớ
 
 ### 4.2. Thay đổi theo từng seed
 
-![CA và ASR theo mô hình và từng seed của run 4×4 lịch sử](metrics-by-seed-4x4.svg)
+![CA và ASR theo mô hình và từng seed của đợt 4×4 ban đầu](metrics-by-seed-4x4.svg)
 
-Các điểm clean, attack và defense theo seed từ run 4×4 lịch sử, cùng tập test cho từng phép đo. Đường nối giúp theo dõi ba mô hình trong một seed; clean và attack là hai lượt huấn luyện riêng, còn defense bắt đầu từ checkpoint attack. Không trộn các điểm này với E2.
+Các điểm clean, attack và defense theo seed từ đợt 4×4 ban đầu, cùng tập test cho từng phép đo. Đường nối giúp theo dõi ba mô hình trong một seed; clean và attack là hai lượt huấn luyện riêng, còn defense bắt đầu từ checkpoint attack. Không trộn các điểm này với E2.
 
 | Seed | CA attack (%) | CA defense (%) | Δ CA (điểm %) | ASR attack (%) | ASR defense (%) | Δ ASR (điểm %) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -235,15 +235,11 @@ Các điểm clean, attack và defense theo seed từ run 4×4 lịch sử, cùn
 
 Chênh lệch được tính từ giá trị gốc trước khi làm tròn; số âm ở Δ ASR biểu thị ASR giảm. Ở seed 123, CA tăng nhưng ASR cũng tăng: cải thiện CA không đồng nghĩa loại bỏ backdoor. Cùng một tập test được dùng cho ba seed, vì vậy các chênh lệch này là mô tả theo cấu hình chứ không phải ước lượng khả năng khái quát trên quần thể test khác.
 
-### 4.3. Phân tích theo câu hỏi nghiên cứu
+### 4.3. Phân tích đối chứng và hiệu quả fine-tuning
 
-ASR của attack trung bình 93,47%, trong khi đối chứng clean là 0,37%. Sau fine-tuning, ASR trung bình là 91,45%, giảm 2,02 điểm phần trăm so với attack. Theo seed 42, 123 và 2026, ASR defense trừ attack lần lượt khoảng −2,07, +2,29 và −6,28 điểm phần trăm; seed 123 tăng sau defense. Do đó không có bằng chứng backdoor đã được loại bỏ trong cấu hình này. CA defense trung bình cao hơn attack 0,77 điểm phần trăm theo các số chưa làm tròn; đây là so sánh mô tả, không khẳng định quan hệ nhân quả tổng quát.
+ASR của attack trung bình 93,47%, trong khi đối chứng clean là 0,37%. Sau fine-tuning, ASR trung bình là 91,45%, giảm 2,02 điểm phần trăm so với attack. Theo seed 42, 123 và 2026, ASR defense trừ attack lần lượt khoảng −2,07, +2,29 và −6,28 điểm phần trăm; seed 123 tăng sau defense. CA sau fine-tuning cao hơn trước fine-tuning trung bình 0,77 điểm phần trăm. Khoảng tin cậy 95% theo phân phối t cho chênh lệch ASR ghép cặp là [−12,67; 8,63] điểm phần trăm. Khoảng rộng và chứa 0, nên ba lần chạy cung cấp ít thông tin về độ ổn định của mức giảm. ASR còn ở mức cao sau cấu hình fine-tuning đã thử. Tập sạch có 2.760 ảnh, batch 128 và 5 epoch, tương ứng 22 batch mỗi epoch và 110 bước cập nhật với learning rate 0,0001. Kết luận áp dụng cho cấu hình này.
 
-### 4.4. Độ tin cậy và giới hạn
-
-CA clean ở mức thấp và biến động 39,72–52,50%. Chỉ có ba seed; mỗi seed thay đổi cả phân chia và khởi tạo, dùng cùng test, nên SD không phải khoảng tin cậy trên ảnh. Một kiến trúc, target, patch và poison rate không đại diện mọi backdoor. Defense dựa trên giả định tập sạch đáng tin cậy; chọn checkpoint theo CA validation không đảm bảo ASR thấp. Dữ liệu có thể mất cân bằng lớp. Audit riêng không tìm thấy RGB trùng hoàn toàn giữa các tập, nhưng chưa loại trừ ảnh gần giống hay kiểm chứng độc lập nhãn gốc. Chênh lệch với paper [1] hoặc [2] không thể diễn giải như tái lập trực tiếp do khác dataset, mô hình và protocol. Kết quả thăm dò patch 3×3 được giữ riêng tại [báo cáo cũ](results-2026-12-09.md).
-
-### 4.5. RQ2 — Ảnh hưởng của tỷ lệ poisoning
+### 4.4. RQ2 — Ảnh hưởng của tỷ lệ poisoning
 
 Run E2 mới dùng cùng commit và ba seed tại các mức 1%, 5%, 10%; không trộn với run 4×4 10% lịch sử hoặc run 3×3. CA và ASR trung bình (± SD mẫu, đơn vị %) như sau:
 
@@ -265,33 +261,27 @@ CA và ASR trung bình ± độ lệch chuẩn mẫu của ba seed trong run E2 
 
 Mỗi đường nối hai phép đo của cùng seed, cùng tỷ lệ poisoning trong E2; nguồn [CSV từng run](e2-per-run.csv). Tại một số seed ASR tăng sau fine-tuning, dù trung bình có thể giảm. Trục tung dùng cùng thang đo cho ba mức.
 
-Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức 1% biến thiên lớn giữa các seed (6,73–59,74%). Các con số là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập. Xem [bảng từng run, artifacts và giới hạn](results-e2-ratio.md); cần review chéo trước nghiệm thu.
+Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức 1% biến thiên lớn giữa các seed (6,73–59,74%). CA của mô hình sạch đối chứng từ các nhóm run 1%, 5% và 10% lần lượt là **45,44 ± 5,12%**, **44,52 ± 4,86%** và **45,75 ± 6,36%**. Các con số là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập. Xem [bảng từng run, artifacts và giới hạn](results-e2-ratio.md).
 
-### 4.6. Những kết luận không thể rút ra
+### 4.5. Độ tin cậy và giới hạn
 
-Thứ nhất, ASR cao sau defense cho thấy trigger cụ thể vẫn hiệu quả với phần lớn ảnh non-target trong tập test của run; nó không cung cấp xác suất thất bại của hệ thống ngoài thực tế. Thứ hai, tỷ lệ trung bình của ba seed không cho phép khẳng định chênh lệch có ý nghĩa thống kê; báo cáo chưa thực hiện kiểm định giả thuyết hay khoảng tin cậy. Thứ ba, kiểm tra không có ảnh RGB trùng hoàn toàn không loại trừ ảnh gần giống, cùng nguồn cảnh, lỗi nhãn hay sai sót khác trong dữ liệu.
+**Đối chiếu hai đợt 10%.** Đợt 4×4 ban đầu có CA/ASR attack trung bình **48,07% / 93,47%**. Nhóm E2 10% đạt **47,19% / 93,17%**. Hai đợt dùng commit khác nhưng nội dung `src/experiment.py` và `configs/default.json` giống hệt. Với seed 42, artifacts ghi cùng Python 3.11.18 và PyTorch 2.5.1+cpu, cùng chỉ số split, mẫu poisoning và manifest đường dẫn/nhãn. Tuy vậy, log của mô hình sạch đã khác ở epoch 1. Log CI ghi hai phiên bản runner image khác nhau, lần lượt `20261207.23.1` và `20261129.15.1`. Đây là khác biệt môi trường đã xác minh. Metadata hiện có chưa đủ để quy sai lệch cho CPU, số luồng hay một thành phần cụ thể. Do vậy, báo cáo giữ hai bảng riêng. Nguồn: [job 4×4 seed 42](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030/job/148961396268) và [job E2 10% seed 42](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48582086394/job/149278299335).
 
-Thứ tư, validation được dùng để chọn checkpoint theo CA, không dùng ASR. Việc chọn theo CA phù hợp với giả định không dùng nhãn trigger để điều chỉnh defense, nhưng cũng có thể chọn checkpoint chưa làm ASR thấp nhất. Không thể khẳng định mọi lựa chọn epoch hoặc hyperparameter đều có cùng kết quả. Nếu tiếp tục điều chỉnh sau khi quan sát test, cần dành tập đánh giá độc lập hoặc mô tả rõ test đã tham gia vòng phát triển.
+**Giới hạn của diễn giải.** Baseline sạch đạt CA 39,72–52,50%. Mỗi seed thay đổi đồng thời split và khởi tạo, còn tập test dùng chung và đã được quan sát trước E2. Khoảng tin cậy trên ba chênh lệch ghép cặp mang tính thăm dò. Kết quả áp dụng cho một kiến trúc, một trigger, một lớp đích và giả định có tập sạch đáng tin cậy. Audit RGB xác nhận kết quả đối chiếu ảnh trùng chính xác, còn ảnh gần giống và tính đúng đắn độc lập của nhãn chưa được xác minh. Trải nghiệm thực địa và hiệu quả của các cấu hình phòng thủ khác cần đánh giá riêng. Run patch 3×3 được lưu tại [kết quả thăm dò ban đầu](results-2026-12-09.md).
 
 ## Chương 5. Kết luận và hướng phát triển
 
 ### 5.1. Kết luận theo câu hỏi nghiên cứu
 
-
-RQ1 và RQ3: với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp dụng. RQ2: trong E2 thăm dò, ASR attack trung bình tăng từ 26,21% lên 87,20% và 93,17% tại 1%, 5% và 10%; ba seed và test đã dùng trước giới hạn kết luận. Cụ thể, CA clean trung bình 45,43%; poisoning đưa ASR trung bình lên 93,47%; fine-tuning làm ASR trung bình còn 91,45%, trong đó seed 123 tăng. Các quan sát này chỉ áp dụng cho thiết lập được mô tả. Các kết quả cần được nhóm review chéo trước khi chốt.
+- **RQ1.** Trong run 4×4, ASR tăng từ 0,37% ở CNN-S sạch lên 93,47% ở CNN-S bị tấn công. CA của mô hình sạch đạt 45,43%, nên kết quả mô tả hành vi backdoor trên một baseline có khả năng phân loại còn hạn chế.
+- **RQ2.** Trong E2, ASR attack trung bình lần lượt là 26,21%, 87,20% và 93,17% tại 1%, 5% và 10%. Độ biến thiên lớn ở 1% và sự khác biệt giữa một số mô hình sạch cùng seed/split giới hạn cách diễn giải xu hướng.
+- **RQ3.** Sau clean fine-tuning, ASR trung bình của run 4×4 còn 91,45%. Seed 123 có ASR tăng từ 91,44% lên 93,73% dù CA cũng tăng. Hành vi backdoor vẫn tồn tại sau phòng thủ trong cấu hình đã khảo sát.
 
 ### 5.2. Hướng phát triển
-Có thể tiếp tục khảo sát nhiều seed, target, patch và kiến trúc, rồi mở rộng Tiny ImageNet nếu đủ tài nguyên. Mọi thay đổi phải được chọn trên train/validation và đánh giá độc lập; early stopping theo patience chưa được thực thi trong các run này.
 
-### 5.3. Ưu tiên thực hiện tiếp
-
-1. **Chất lượng baseline:** khảo sát lỗi theo lớp, phân bố dữ liệu và đường học trên train/validation để hiểu CA sạch thấp; mọi lựa chọn cải tiến dựa trên validation và được báo cáo cùng config.
-2. **Đánh giá defense:** nếu thay đổi quy tắc chọn checkpoint hoặc thêm early stopping, ghi rõ patience, tiêu chí và seed; chạy lại đầy đủ thay vì gán kết quả 4×4 cũ cho quy trình mới.
-3. **Tính vững:** mở rộng có kế hoạch theo seed, target, vị trí và kích thước patch, tách riêng thay đổi của split và khởi tạo khi muốn phân tích từng nguồn biến thiên.
-4. **Dữ liệu và truy vết:** xác minh nguồn tập sạch, rà ảnh gần giống và nhãn theo phương pháp phù hợp; lưu manifest, metrics, checkpoint và môi trường để reviewer có thể đối chiếu.
-5. **Bàn giao:** review chéo bảng, hình, tài liệu tham khảo và lệnh chạy; lưu artifacts cần thiết tại vị trí có thời hạn truy cập phù hợp, ghi rõ rủi ro chưa giải quyết.
-
-Những mục này là đề xuất cho công việc tiếp theo, chưa phải kết quả đã đo hoặc bằng chứng đã hoàn tất.
+1. **Đánh giá baseline VGG-S.** Ưu tiên nâng chất lượng nhận dạng trên dữ liệu sạch và dùng validation để chẩn đoán lỗi theo lớp. So sánh theo cùng cách chia dữ liệu. Khi thay đổi nhiều yếu tố huấn luyện, có thể bổ sung đối chứng để ước lượng phần ảnh hưởng của từng yếu tố.
+2. **Đánh giá phòng thủ.** Đo độ nhạy của clean fine-tuning theo learning rate và số epoch, với tiêu chí lựa chọn định trước trên validation. Sau đó đối chiếu Fine-Pruning [2] trên cùng checkpoint và cùng tập dữ liệu sạch.
+3. **Tăng độ tin cậy.** Lặp trên môi trường được ghim rõ phiên bản hệ điều hành, thư viện, số luồng và ghi dấu vết thứ tự dữ liệu. Tách biến thiên do chia dữ liệu và khởi tạo, rồi dành một tập đánh giá độc lập cho các cấu hình tiếp theo.
 
 ## Tài liệu tham khảo
 
@@ -306,5 +296,3 @@ Những mục này là đề xuất cho công việc tiếp theo, chưa phải k
 [5] B. Wu, H. Chen, M. Zhang, Z. Zhu, S. Wei, D. Yuan, C. Shen, *BackdoorBench: A Comprehensive Benchmark of Backdoor Learning*, NeurIPS Datasets and Benchmarks, 2022. https://doi.org/10.52202/068431-0766
 
 [6] A. Vassilev, A. Oprea, A. Fordyce, H. Anderson, X. Davies, M. Hamin, *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*, NIST AI 100-2e2025, 2025. https://doi.org/10.6028/NIST.AI.100-2e2025
-
-

@@ -55,7 +55,8 @@ def main():
             'pandoc', str(source), '-f', 'markdown+raw_tex+tex_math_dollars+autolink_bare_uris', '-t', 'latex', '-s',
             '--toc', '--toc-depth=3', '--shift-heading-level-by=-1', '--top-level-division=chapter',
             '--metadata', 'title=Nghiên cứu BadNets và clean fine-tuning trên GTSRB',
-            '-V', 'mainfont=Noto Serif', '-V', 'geometry:margin=2.5cm', '-V', 'fontsize=11pt', '-V', 'papersize=a4',
+            '-V', 'mainfont=Latin Modern Roman', '-V', 'geometry:margin=2.5cm',
+            '-V', 'fontsize=11pt', '-V', 'papersize=a4', '-V', 'classoption=oneside',
             '-H', str(header), '-o', str(root / 'reports' / 'baocao.tex')
         ], check=True, cwd=root)
     output = root / 'reports' / 'baocao.tex'
@@ -63,7 +64,13 @@ def main():
     marker = '\\tableofcontents\n'
     if generated.count(marker) != 1:
         raise ValueError('expected exactly one table of contents')
-    generated = generated.replace(marker, marker + '\\listoffigures\n', 1)
+    generated = generated.replace(
+        marker,
+        '\\renewcommand{\\contentsname}{Mục lục}\n'
+        '\\renewcommand{\\listfigurename}{Danh mục hình}\n'
+        + marker + '\\listoffigures\n',
+        1,
+    )
     titlepage = r'''\begin{titlepage}
 \centering
 {\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
@@ -76,7 +83,8 @@ def main():
 \begin{flushleft}
 Giảng viên hướng dẫn: \dotfill\\[0.7cm]
 Lớp: \dotfill\\[0.7cm]
-Thành viên thực hiện: \dotfill\\[0.7cm]
+Thành viên và MSSV: \dotfill\\[0.7cm]
+\hspace*{4cm}\dotfill\\[0.7cm]
 \hspace*{4cm}\dotfill
 \end{flushleft}
 \vfill
