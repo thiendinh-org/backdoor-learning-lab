@@ -379,6 +379,16 @@ checkpoint attack và chỉ dùng tập defense sạch. Từng giai đoạn ch�
 checkpoint theo CA validation. Các giá trị và lệnh cụ thể nằm trong cấu
 hình và README.
 
+\begin{figure}
+\centering
+\includegraphics{cnn-architecture.pdf}
+\caption{Kiến trúc CNN dùng trong thực nghiệm GTSRB}
+\end{figure}
+
+Sơ đồ kiến trúc CNN: ảnh đầu vào 3×32×32 đi qua ba lớp tích chập và lớp
+tuyến tính tạo 43 logits. Đây là sơ đồ khối, không biểu diễn kích thước
+trung gian theo tỷ lệ.
+
 Cấu hình được dùng để lý giải kết quả, thay vì suy ngược từ các giá trị
 trên test:
 
@@ -417,6 +427,16 @@ nhau sau khi chọn checkpoint.
 
 \section{3.2. Phân chia, poisoning và
 checkpoint}\label{phuxe2n-chia-poisoning-vuxe0-checkpoint}
+
+\begin{figure}
+\centering
+\includegraphics{poisoning-schematic.pdf}
+\caption{Minh họa poisoning dirty-label và patch 4×4}
+\end{figure}
+
+Hình mô phỏng một ảnh non-target được gắn patch trắng 4×4 tại góc dưới
+phải và đổi nhãn train thành target 0; đây không phải ảnh GTSRB hay dự
+đoán thực nghiệm. Chỉ các ảnh được chọn để poisoning mới bị thay đổi.
 
 Trong mỗi lớp, các track được xáo bằng seed; các track được phân vào
 validation, defense và train, mỗi track chỉ thuộc một tập. Các tỷ lệ
@@ -692,6 +712,18 @@ Tỷ lệ & CA attack & ASR attack & CA defense & ASR defense \\
 5\% & 46,25 ± 3,50 & 87,20 ± 2,99 & 46,76 ± 2,37 & 85,44 ± 2,08 \\
 10\% & 47,19 ± 1,56 & 93,17 ± 2,88 & 47,50 ± 0,45 & 90,41 ± 1,36 \\
 \end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{e2-ratio.pdf}
+\caption{CA và ASR theo tỷ lệ poisoning trong E2}
+\end{figure}
+
+CA và ASR trung bình ± độ lệch chuẩn mẫu của ba seed trong run E2
+48582086394; dữ liệu từ \texttt{e2-per-run.csv}, tái tạo bằng
+\texttt{python\ -m\ scripts.plot\_e2\ reports/e2-per-run.csv\ reports/e2-ratio.svg}.
+Thanh SD có thể vượt ngoài 0--100\%, đó là khoảng trung bình ± SD chứ
+không phải giá trị đo ngoài miền hợp lệ.
 
 Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức
 1\% biến thiên lớn giữa các seed (6,73--59,74\%). Các con số là quan sát
