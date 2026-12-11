@@ -53,7 +53,7 @@ def main():
             ax.plot([0, 1], [values[(ratio, seed)]['attack'], values[(ratio, seed)]['defense']],
                     marker='o', linewidth=2, label=f'Seed {seed}', color=color)
         ax.set_title(f'Poisoning {ratio:.0%}')
-        ax.set_xticks([0, 1], ['Attack', 'Defense'])
+        ax.set_xticks([0, 1], ['Trước', 'Sau'])
         ax.set_ylim(0, 105)
         ax.grid(axis='y', alpha=.25)
     axes[0].set_ylabel('ASR trên test non-target (%)')
