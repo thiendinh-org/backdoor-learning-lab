@@ -34,7 +34,8 @@ def main():
     if not text.startswith(title):
         raise ValueError('unexpected report title')
     text = text[len(title):]
-    for figure in ('ca-asr-4x4', 'cnn-architecture', 'poisoning-schematic', 'e2-ratio'):
+    for figure in ('ca-asr-4x4', 'cnn-architecture', 'poisoning-schematic', 'e2-ratio',
+                   'gtsrb-class-distribution', 'e2-asr-by-seed'):
         text = text.replace(f']({figure}.svg)', f']({figure}.pdf)')
     text = text.replace('−', '-')
     text = text.replace('*Hình 4.1. CA và ASR trung bình', '*CA và ASR trung bình')

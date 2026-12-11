@@ -71,7 +71,15 @@ Không gán các kết quả trong bài gốc cho thực nghiệm nhóm. Khác b
 
 ### 3.1. Dữ liệu và mô hình
 
+![Năm ảnh mẫu GTSRB với nhãn 0 đến 4](gtsrb-samples.png)
+
+Năm ảnh mẫu từ GTSRB, các nhãn 0–4; ảnh được tạo trong [lần kiểm tra dữ liệu seed 42](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48586049953), artifact `gtsrb-data-audit`. Đây là ảnh minh họa dữ liệu đầu vào, không phải dự đoán của mô hình. Nguồn bộ dữ liệu: Stallkamp và cộng sự [3]; nguồn và điều kiện sử dụng dữ liệu vẫn cần được nhóm xác nhận trước khi phát hành.
+
 GTSRB train được chia theo track trong từng lớp thành các phần train, validation và defense độc lập. Tỷ lệ theo track xấp xỉ 70/20/10. Validation chỉ chọn checkpoint; test chính thức chỉ đánh giá cuối. Audit RGB riêng đã kiểm tra ảnh trùng hoàn toàn giữa các tập; ảnh gần giống và provenance của tập sạch vẫn cần được xem xét.
+
+![Số ảnh theo từng lớp trong manifest GTSRB](gtsrb-class-distribution.svg)
+
+Phân bố nhãn của 26.640 ảnh train gốc và 12.630 ảnh test theo manifest của run seed 42. Biểu đồ tạo từ [thống kê audit](ba26-dataset-audit.md); số lượng phản ánh dữ liệu pipeline đã đọc, không khẳng định đại diện mọi phiên bản GTSRB.
 
 Ảnh RGB được resize 32×32 và chuyển thành tensor [0,1]. CNN gồm ba lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra. Tối ưu Adam với learning rate 0,001 trong 20 epoch; fine-tuning dùng learning rate 0,0001 trong 5 epoch, batch size 128. Điều kiện attack chọn ngẫu nhiên các ảnh train non-target, gắn patch trắng 4×4 góc dưới phải (các kết quả cũ dùng 3×3 được báo riêng) và đổi nhãn sang target 0. Số lượng chọn bằng 10% kích thước train nếu đủ mẫu non-target. Mô hình clean và attack dùng cùng kiến trúc và cấu hình; defense bắt đầu từ checkpoint attack và chỉ dùng tập defense sạch. Từng giai đoạn chọn checkpoint theo CA validation. Các giá trị và lệnh cụ thể nằm trong cấu hình và README.
 
@@ -220,6 +228,10 @@ Run E2 mới dùng cùng commit và ba seed tại các mức 1%, 5%, 10%; không
 ![CA và ASR theo tỷ lệ poisoning trong E2](e2-ratio.svg)
 
 CA và ASR trung bình ± độ lệch chuẩn mẫu của ba seed trong run E2 48582086394; dữ liệu từ `e2-per-run.csv`, tái tạo bằng `python -m scripts.plot_e2 reports/e2-per-run.csv reports/e2-ratio.svg`. Thanh SD có thể vượt ngoài 0–100%, đó là khoảng trung bình ± SD chứ không phải giá trị đo ngoài miền hợp lệ.
+
+![ASR trước và sau fine-tuning theo từng seed của E2](e2-asr-by-seed.svg)
+
+Mỗi đường nối hai phép đo của cùng seed, cùng tỷ lệ poisoning trong E2; nguồn [CSV từng run](e2-per-run.csv). Tại một số seed ASR tăng sau fine-tuning, dù trung bình có thể giảm. Trục tung dùng cùng thang đo cho ba mức.
 
 Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức 1% biến thiên lớn giữa các seed (6,73–59,74%). Các con số là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập. Xem [bảng từng run, artifacts và giới hạn](results-e2-ratio.md); cần review chéo trước nghiệm thu.
 
