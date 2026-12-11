@@ -81,6 +81,10 @@ GTSRB train được chia theo track trong từng lớp thành các phần train
 
 Phân bố nhãn của 26.640 ảnh train gốc và 12.630 ảnh test theo manifest của run seed 42. Biểu đồ tạo từ [thống kê audit](ba26-dataset-audit.md); số lượng phản ánh dữ liệu pipeline đã đọc, không khẳng định đại diện mọi phiên bản GTSRB.
 
+![Số ảnh train, validation và defense sau chia theo track](gtsrb-split-42.svg)
+
+Số ảnh sau phân chia train gốc ở seed 42: 18.600 train, 5.280 validation và 2.760 defense, theo [artifact audit](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48586049953). Tỷ lệ phân chia được đặt theo số track chứ không trực tiếp theo số ảnh; tập test chính thức được giữ riêng và không có trong hình này.
+
 Ảnh RGB được resize 32×32 và chuyển thành tensor [0,1]. CNN gồm ba lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra. Tối ưu Adam với learning rate 0,001 trong 20 epoch; fine-tuning dùng learning rate 0,0001 trong 5 epoch, batch size 128. Điều kiện attack chọn ngẫu nhiên các ảnh train non-target, gắn patch trắng 4×4 góc dưới phải (các kết quả cũ dùng 3×3 được báo riêng) và đổi nhãn sang target 0. Số lượng chọn bằng 10% kích thước train nếu đủ mẫu non-target. Mô hình clean và attack dùng cùng kiến trúc và cấu hình; defense bắt đầu từ checkpoint attack và chỉ dùng tập defense sạch. Từng giai đoạn chọn checkpoint theo CA validation. Các giá trị và lệnh cụ thể nằm trong cấu hình và README.
 
 ![Kiến trúc CNN dùng trong thực nghiệm GTSRB](cnn-architecture.svg)
@@ -170,6 +174,18 @@ Khi kiểm chứng, trước hết đối chiếu `metadata.json` với config v
 ### 4.1. Thiết lập và kết quả
 
 Ba run 4×4 thực hiện trên CPU với Python 3.11.18 và PyTorch 2.5.1, seed 42, 123, 2026; commit thực nghiệm `07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0`. Mỗi run có 18.600 ảnh train, 5.280 validation, 2.760 defense và 1.860 mẫu poison. CA tính trên 12.630 ảnh test sạch; ASR tính trên 12.570 ảnh test gốc non-target. Bảng dữ liệu gốc được tổng hợp từ artifacts tại [Actions run 48490946030](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030) và lưu trong [CSV](ba44-4x4-metrics.csv). Mã mô hình tương ứng là `<run_id>/<model>.pt`.
+
+![CA validation qua 20 epoch của clean và attack](training-validation-4x4.svg)
+
+CA trên validation sạch trong quá trình huấn luyện clean và attack của run 4×4 lịch sử, chia theo ba seed. Đây là giá trị validation theo epoch, không phải CA trên test. Checkpoint được chọn theo CA validation lớn nhất sau khi chạy đủ epoch.
+
+![Loss huấn luyện qua 20 epoch của clean và attack](training-loss-4x4.svg)
+
+Loss train theo từng epoch và seed của cùng run 4×4. Train clean và attack dùng nhãn khác nhau tại các ảnh bị poison; không dùng chênh lệch loss để kết luận phương pháp nào tổng quát hóa tốt hơn.
+
+![CA validation trong năm epoch fine-tuning](defense-validation-4x4.svg)
+
+CA validation trong năm epoch clean fine-tuning của ba checkpoint attack. Trục tung được phóng theo miền quan sát để thấy biến động; đây không phải ASR hay hiệu quả defense trên test. Ba hình lịch sử trên được tạo từ [history-4x4.csv](history-4x4.csv), trích từ chín tệp history trong artifacts của run 48490946030; commit và run ID lưu theo từng dòng.
 
 | Seed | Run ID | Mô hình | CA (%) | ASR (%) |
 | ---: | --- | --- | ---: | ---: |

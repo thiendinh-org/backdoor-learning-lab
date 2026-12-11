@@ -60,7 +60,7 @@ Nguồn nội dung là [reports/draft.md](reports/draft.md); [reports/baocao.tex
 ```bash
 python -m scripts.build_report_latex
 cd reports
-for figure in ca-asr-4x4 cnn-architecture poisoning-schematic e2-ratio gtsrb-class-distribution e2-asr-by-seed; do
+for figure in ca-asr-4x4 cnn-architecture poisoning-schematic e2-ratio gtsrb-class-distribution e2-asr-by-seed gtsrb-split-42 training-validation-4x4 training-loss-4x4 defense-validation-4x4; do
   rsvg-convert --format=pdf --output="$figure.pdf" "$figure.svg"
 done
 xelatex -interaction=nonstopmode -halt-on-error baocao.tex
@@ -70,6 +70,8 @@ xelatex -interaction=nonstopmode -halt-on-error baocao.tex
 Chạy hai lần XeLaTeX để cập nhật mục lục và danh mục hình. [Workflow build LaTeX](.github/workflows/latex-report.yml) lưu PDF trong artifact; báo cáo vẫn cần review chéo và đối chiếu yêu cầu trình bày của giảng viên.
 
 Để tái tạo biểu đồ phân bố lớp và ASR theo seed: `python -m scripts.plot_report_details`. Nguồn tương ứng là `reports/gtsrb-dataset-audit.json` từ artifact audit và `reports/e2-per-run.csv`. Năm ảnh mẫu được trích từ artifact audit GTSRB; kiểm tra điều kiện sử dụng dữ liệu trước khi phát hành báo cáo.
+
+Tạo biểu đồ split và các đường cong lịch sử 4×4: `python -m scripts.plot_training_history`. Input là `reports/gtsrb-dataset-audit.json` và `reports/history-4x4.csv`. Để trích lại CSV, tải ba artifact của run 48490946030, giải nén các tệp `metadata.json` và `*-history.json` vào các thư mục con dưới `raw-4x4/`, rồi chạy `python -m scripts.plot_training_history --extract raw-4x4`.
 
 ## Phương pháp
 

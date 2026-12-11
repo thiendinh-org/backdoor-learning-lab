@@ -390,6 +390,18 @@ của run seed 42. Biểu đồ tạo từ \href{ba26-dataset-audit.md}{thống 
 audit}; số lượng phản ánh dữ liệu pipeline đã đọc, không khẳng định đại
 diện mọi phiên bản GTSRB.
 
+\begin{figure}
+\centering
+\includegraphics{gtsrb-split-42.pdf}
+\caption{Số ảnh train, validation và defense sau chia theo track}
+\end{figure}
+
+Số ảnh sau phân chia train gốc ở seed 42: 18.600 train, 5.280 validation
+và 2.760 defense, theo
+\href{https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48586049953}{artifact
+audit}. Tỷ lệ phân chia được đặt theo số track chứ không trực tiếp theo
+số ảnh; tập test chính thức được giữ riêng và không có trong hình này.
+
 Ảnh RGB được resize 32×32 và chuyển thành tensor {[}0,1{]}. CNN gồm ba
 lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling
 sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra.
@@ -591,6 +603,39 @@ dữ liệu gốc được tổng hợp từ artifacts tại
 run 48490946030} và lưu trong \href{ba44-4x4-metrics.csv}{CSV}. Mã mô
 hình tương ứng là
 \texttt{\textless{}run\_id\textgreater{}/\textless{}model\textgreater{}.pt}.
+
+\begin{figure}
+\centering
+\includegraphics{training-validation-4x4.pdf}
+\caption{CA validation qua 20 epoch của clean và attack}
+\end{figure}
+
+CA trên validation sạch trong quá trình huấn luyện clean và attack của
+run 4×4 lịch sử, chia theo ba seed. Đây là giá trị validation theo
+epoch, không phải CA trên test. Checkpoint được chọn theo CA validation
+lớn nhất sau khi chạy đủ epoch.
+
+\begin{figure}
+\centering
+\includegraphics{training-loss-4x4.pdf}
+\caption{Loss huấn luyện qua 20 epoch của clean và attack}
+\end{figure}
+
+Loss train theo từng epoch và seed của cùng run 4×4. Train clean và
+attack dùng nhãn khác nhau tại các ảnh bị poison; không dùng chênh lệch
+loss để kết luận phương pháp nào tổng quát hóa tốt hơn.
+
+\begin{figure}
+\centering
+\includegraphics{defense-validation-4x4.pdf}
+\caption{CA validation trong năm epoch fine-tuning}
+\end{figure}
+
+CA validation trong năm epoch clean fine-tuning của ba checkpoint
+attack. Trục tung được phóng theo miền quan sát để thấy biến động; đây
+không phải ASR hay hiệu quả defense trên test. Ba hình lịch sử trên được
+tạo từ \url{history-4x4.csv}, trích từ chín tệp history trong artifacts
+của run 48490946030; commit và run ID lưu theo từng dòng.
 
 \begin{longtable}[]{@{}rllrr@{}}
 \toprule\noalign{}
