@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="270" viewBox="0 0 1120 270" role="img" aria-labelledby="title desc">
+<title id="title">Kiến trúc CNN cho GTSRB</title><desc id="desc">Đầu vào RGB, ba tầng tích chập, pooling, và 43 logits.</desc>
+<rect width="1120" height="270" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#142740">
+<text x="560" y="38" font-size="24" font-weight="bold">CNN phân loại GTSRB</text>
+<g fill="#eaf1fb" stroke="#315c8c" stroke-width="2">
+<rect x="18" y="86" width="135" height="86" rx="10"/><rect x="181" y="86" width="150" height="86" rx="10"/>
+<rect x="359" y="86" width="150" height="86" rx="10"/><rect x="537" y="86" width="150" height="86" rx="10"/>
+<rect x="715" y="86" width="165" height="86" rx="10"/><rect x="908" y="86" width="190" height="86" rx="10"/>
+</g>
+<g font-size="17"><text x="85" y="120">Ảnh RGB</text><text x="85" y="146">3 × 32 × 32</text>
+<text x="256" y="113">Conv 32</text><text x="256" y="137">ReLU + MaxPool</text>
+<text x="434" y="113">Conv 64</text><text x="434" y="137">ReLU + MaxPool</text>
+<text x="612" y="113">Conv 128</text><text x="612" y="137">ReLU</text>
+<text x="797" y="113">Adaptive</text><text x="797" y="137">Average Pool</text>
+<text x="1003" y="113">Linear</text><text x="1003" y="137">43 logits → argmax</text></g>
+<g stroke="#47617a" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M153 129h23"/><path d="M331 129h23"/><path d="M509 129h23"/><path d="M687 129h23"/><path d="M880 129h23"/></g>
+<text x="560" y="224" font-size="16">Sơ đồ khối; các kích thước trung gian không biểu diễn theo tỷ lệ.</text>
+</g><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#47617a"/></marker></defs></svg>
