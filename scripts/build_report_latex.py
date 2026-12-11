@@ -47,6 +47,7 @@ def main():
         source, header = Path(tmp) / 'report.md', Path(tmp) / 'header.tex'
         source.write_text(text, encoding='utf8')
         header.write_text('\\usepackage{tikz}\n\\usetikzlibrary{positioning}\n'
+                          '\\usepackage{float}\n\\floatplacement{figure}{H}\n'
                           '\\renewcommand{\\figurename}{Hình}\n'
                           '\\renewcommand{\\thefigure}{\\arabic{figure}}\n', encoding='utf8')
         subprocess.run([
