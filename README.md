@@ -60,7 +60,9 @@ Nguồn nội dung là [reports/draft.md](reports/draft.md); [reports/baocao.tex
 ```bash
 python -m scripts.build_report_latex
 cd reports
-rsvg-convert --format=pdf --output=ca-asr-4x4.pdf ca-asr-4x4.svg
+for figure in ca-asr-4x4 cnn-architecture poisoning-schematic e2-ratio; do
+  rsvg-convert --format=pdf --output="$figure.pdf" "$figure.svg"
+done
 xelatex -interaction=nonstopmode -halt-on-error baocao.tex
 xelatex -interaction=nonstopmode -halt-on-error baocao.tex
 ```
@@ -74,3 +76,4 @@ Các frame cùng class/track được chia cùng tập. Tập train chính thứ
 **Trạng thái:** mã và kiểm thử cần chạy trên môi trường có dependencies và GTSRB trước khi dùng để đưa ra kết luận. Việc chọn checkpoint theo CA có thể làm ASR thay đổi; không coi fine-tuning là bảo đảm loại bỏ backdoor. Một seed không đủ để ước lượng độ biến thiên.
 
 Các kết quả trước đây trong `reports/results-2026-12-09.md` sử dụng patch 3×3, không áp dụng cho cấu hình 4×4 mới. Mỗi run mới ghi `dataset-manifests.json`; mã kiểm tra chỉ số, track và nhãn mẫu poison trước khi huấn luyện.
+
