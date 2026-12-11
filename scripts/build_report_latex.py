@@ -33,7 +33,9 @@ def main():
     title = '# Nghiên cứu BadNets và clean fine-tuning trên GTSRB\n'
     if not text.startswith(title):
         raise ValueError('unexpected report title')
-    text = text[len(title):].replace('](ca-asr-4x4.svg)', '](ca-asr-4x4.pdf)')
+    text = text[len(title):]
+    for figure in ('ca-asr-4x4', 'cnn-architecture', 'poisoning-schematic', 'e2-ratio'):
+        text = text.replace(f']({figure}.svg)', f']({figure}.pdf)')
     text = text.replace('−', '-')
     text = text.replace('*Hình 4.1. CA và ASR trung bình', '*CA và ASR trung bình')
     text, count = re.subn(r'```mermaid\n.*?\n```', lambda _: DIAGRAM, text, flags=re.S)
@@ -83,3 +85,4 @@ Thành viên thực hiện: \dotfill\\[0.7cm]
 
 if __name__ == '__main__':
     main()
+
