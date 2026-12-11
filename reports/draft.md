@@ -221,6 +221,16 @@ Ví dụ attack seed 42: CA = 5.948/12.630 trên test sạch; ASR = 11.675/12.57
 
 Nhóm clean có ASR thấp hơn nhóm attack trong cả ba seed, phù hợp với nhận định trigger có liên quan đến hành vi được đo trong thiết lập này. Tuy nhiên, CA của clean cũng thấp và biến thiên đáng kể. Không nên diễn giải việc CA attack cao hơn CA clean trung bình là bằng chứng poisoning cải thiện mô hình nói chung: đây là ba lượt chạy với cùng test và mô hình chưa đạt mức chính xác sạch cao.
 
+**Các cặp biển báo CNN-S nhầm nhiều nhất trên validation (checkpoint sạch, seed 42).** Trong 5.280 ảnh sạch, mô hình dự đoán sai 3.006 ảnh. Bảng xếp theo số ảnh nhầm và đếm riêng từng chiều dự đoán. Số trong ngoặc là mã lớp GTSRB.
+
+| Biển thật | Dự đoán thành | Số ảnh nhầm | Tổng ảnh của lớp thật |
+| --- | --- | ---: | ---: |
+| 30 km/h (1) | 70 km/h (4) | 78 | 300 |
+| 100 km/h (7) | 120 km/h (8) | 64 | 180 |
+| 50 km/h (2) | 30 km/h (1) | 63 | 300 |
+
+Mô hình đọc 30 thành 70 km/h ở 26,0% số ảnh biển 30 km/h. Cặp 100 thành 120 km/h có ít lỗi hơn về số lượng nhưng chiếm 35,6% số ảnh biển 100 km/h. Cùng hạng ba với cặp 50 thành 30 km/h là biển “Được ưu tiên tại giao lộ kế tiếp” (11) bị nhận thành “Cảnh báo nguy hiểm chung” (18), với 63 trên 180 ảnh.
+
 ### 4.2. Thay đổi theo từng seed
 
 ![CA và ASR theo mô hình và từng seed của đợt 4×4 ban đầu](metrics-by-seed-4x4.svg)
