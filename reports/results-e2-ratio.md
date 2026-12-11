@@ -18,6 +18,10 @@ Mỗi run có 18.600 ảnh train, 5.280 validation, 2.760 defense; số ảnh po
 | 10% | attack | 47.19 ± 1.56 | 93.17 ± 2.88 |
 | 10% | defense | 47.50 ± 0.45 | 90.41 ± 1.36 |
 
+![CA và ASR theo tỷ lệ poisoning trong E2](e2-ratio.svg)
+
+Trung bình ± SD mẫu qua ba seed, tạo từ [CSV từng run](e2-per-run.csv) bằng `python -m scripts.plot_e2 reports/e2-per-run.csv reports/e2-ratio.svg`. Thanh SD có thể vượt ngoài 0–100%; các giá trị đo vẫn thuộc miền hợp lệ.
+
 ## Kết quả attack và defense theo seed
 
 | Poisoning | Seed | Run ID | CA attack (%) | ASR attack (%) | CA defense (%) | ASR defense (%) |
@@ -48,3 +52,4 @@ CSV đầy đủ gồm cả clean, tử số/mẫu số và commit: [e2-per-run.
 - Tính lại hash JSON danh sách path/label của cả 18 manifest train/test khớp hash đã ghi; hash này không kiểm tra nội dung ảnh. Không loại trừ ảnh gần giống hoặc lỗi nhãn.
 - [Workflow kiểm chứng](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48585789185) nạp strict 27 checkpoint và kiểm tra logits hữu hạn trên đầu vào tổng hợp; đây không phải đánh giá lại GTSRB.
 - Cần review chéo thiết kế, số liệu, artifacts và giới hạn trước khi nghiệm thu hoặc đưa ra kết luận cuối.
+
