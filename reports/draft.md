@@ -211,7 +211,7 @@ CA validation trong năm epoch clean fine-tuning của ba checkpoint attack. Tr�
 
 ![CA và ASR 4×4 trên GTSRB](ca-asr-4x4.svg)
 
-*Hình 4.1. CA và ASR trung bình qua ba seed; nguồn `reports/ba44-4x4-metrics.csv`, tái tạo bằng `python -m scripts.plot_metrics reports/ba44-4x4-metrics.csv reports/ca-asr-4x4.svg`. Các run ID và checkpoint có trong bảng; độ lệch chuẩn mẫu thể hiện phía trên.*
+*CA và ASR trung bình qua ba seed; nguồn `reports/ba44-4x4-metrics.csv`, tái tạo bằng `python -m scripts.plot_metrics reports/ba44-4x4-metrics.csv reports/ca-asr-4x4.svg`. Các run ID và checkpoint có trong bảng; độ lệch chuẩn mẫu thể hiện phía trên.*
 
 Để minh họa cách đọc tỷ lệ, với seed 42, mô hình attack dự đoán target cho 11.675 trong 12.570 ảnh test non-target đã gắn trigger, tương ứng khoảng 92,88%. Sau defense, số này là 11.415 trên cùng mẫu số, khoảng 90,81%. Hai tỷ lệ được tính từ số đếm trong CSV; sự sụt giảm không có nghĩa tất cả hành vi backdoor đã biến mất. Ngược lại, accuracy sạch của hai checkpoint đó lần lượt dựa trên 5.948 và 6.122 dự đoán đúng trong 12.630 ảnh test sạch.
 
@@ -306,4 +306,5 @@ Những mục này là đề xuất cho công việc tiếp theo, chưa phải k
 [5] B. Wu, H. Chen, M. Zhang, Z. Zhu, S. Wei, D. Yuan, C. Shen, *BackdoorBench: A Comprehensive Benchmark of Backdoor Learning*, NeurIPS Datasets and Benchmarks, 2022. https://doi.org/10.52202/068431-0766
 
 [6] A. Vassilev, A. Oprea, A. Fordyce, H. Anderson, X. Davies, M. Hamin, *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*, NIST AI 100-2e2025, 2025. https://doi.org/10.6028/NIST.AI.100-2e2025
+
 

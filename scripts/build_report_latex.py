@@ -41,7 +41,6 @@ def main():
                    'metrics-by-seed-4x4', 'e2-poison-counts'):
         text = text.replace(f']({figure}.svg)', f']({figure}.pdf)')
     text = text.replace('−', '-')
-    text = text.replace('*Hình 4.1. CA và ASR trung bình', '*CA và ASR trung bình')
     text, count = re.subn(r'```mermaid\n.*?\n```', lambda _: DIAGRAM, text, flags=re.S)
     if count != 1:
         raise ValueError('expected one research workflow diagram')
@@ -90,4 +89,5 @@ Thành viên thực hiện: \dotfill\\[0.7cm]
 
 if __name__ == '__main__':
     main()
+
 

@@ -1,45 +1,28 @@
 name: Build LaTeX report
 on:
+  workflow_dispatch:
   pull_request:
     paths:
-      - reports/draft.md
-      - reports/baocao.tex
-      - reports/ca-asr-4x4.svg
-      - reports/cnn-architecture.svg
-      - reports/poisoning-schematic.svg
-      - reports/e2-ratio.svg
-      - reports/gtsrb-samples.png
-      - reports/gtsrb-class-distribution.svg
-      - reports/e2-asr-by-seed.svg
-      - reports/gtsrb-split-42.svg
-      - reports/training-validation-4x4.svg
-      - reports/training-loss-4x4.svg
-      - reports/defense-validation-4x4.svg
-      - reports/split-class-distribution-42.svg
-      - reports/metric-counts-example-42.svg
-      - reports/metrics-by-seed-4x4.svg
-      - reports/e2-poison-counts.svg
-      - scripts/build_report_latex.py
+      - reports/**
+      - scripts/**
+      - tests/**
+      - src/**
+      - docs/**
+      - configs/**
+      - README.md
+      - requirements.txt
       - .github/workflows/latex-report.yml
   push:
     branches: [main]
     paths:
-      - reports/baocao.tex
-      - reports/ca-asr-4x4.svg
-      - reports/cnn-architecture.svg
-      - reports/poisoning-schematic.svg
-      - reports/e2-ratio.svg
-      - reports/gtsrb-samples.png
-      - reports/gtsrb-class-distribution.svg
-      - reports/e2-asr-by-seed.svg
-      - reports/gtsrb-split-42.svg
-      - reports/training-validation-4x4.svg
-      - reports/training-loss-4x4.svg
-      - reports/defense-validation-4x4.svg
-      - reports/split-class-distribution-42.svg
-      - reports/metric-counts-example-42.svg
-      - reports/metrics-by-seed-4x4.svg
-      - reports/e2-poison-counts.svg
+      - reports/**
+      - scripts/**
+      - tests/**
+      - src/**
+      - docs/**
+      - configs/**
+      - README.md
+      - requirements.txt
       - .github/workflows/latex-report.yml
 permissions:
   contents: read
@@ -49,6 +32,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Validate report figure sources and references
+        run: |
+          python -m unittest discover -s tests -p test_report_assets.py -v
+          python -m scripts.check_report_assets
       - name: Install TeX and image converter
         run: |
           sudo apt-get update -qq
@@ -68,4 +55,26 @@ jobs:
             reports/baocao.pdf
             reports/baocao.log
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ie105-source-bundle
+          path: |
+            README.md
+            requirements.txt
+            reports/*.md
+            reports/*.tex
+            reports/*.svg
+            reports/*.png
+            reports/*.csv
+            reports/*.json
+            reports/baocao.pdf
+            docs/
+            scripts/
+            src/
+            configs/
+            tests/
+            !**/__pycache__/**
+            !**/*.pyc
+          if-no-files-found: error
+
 

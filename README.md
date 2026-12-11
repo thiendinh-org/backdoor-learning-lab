@@ -55,7 +55,7 @@ Các lần sau bỏ `--download`. Dữ liệu tải về `data/`; không commit 
 
 Theo phạm vi Wiki: RQ1 nghiên cứu hành vi clean/trigger (E0/E1), RQ2 khảo sát các mức poisoning (E2), RQ3 đánh giá trước/sau defense (E3). Thí nghiệm 4×4 cũ dùng 10%; [E2 mới](reports/results-e2-ratio.md) khảo sát 1%, 5%, 10% và ba seed, đang chờ review. Xem [protocol E2](docs/poisoning-ratio-e2.md), [kế hoạch](docs/research-plan.md), [đối chiếu Wiki](docs/wiki-alignment.md) và [báo cáo](reports/draft.md).
 
-## Báo cáo LaTeX
+## Báo cáo LaTeX và bàn giao IE105
 
 Nguồn nội dung là [reports/draft.md](reports/draft.md); [reports/baocao.tex](reports/baocao.tex) là bản LaTeX tạo từ nội dung đó. Khi sửa báo cáo, dùng Pandoc tạo lại TeX; để build PDF cần XeLaTeX, font Noto Serif, gói TikZ và `rsvg-convert`:
 
@@ -70,6 +70,8 @@ xelatex -interaction=nonstopmode -halt-on-error baocao.tex
 ```
 
 Chạy hai lần XeLaTeX để cập nhật mục lục và danh mục hình. [Workflow build LaTeX](.github/workflows/latex-report.yml) lưu PDF trong artifact; báo cáo vẫn cần review chéo và đối chiếu yêu cầu trình bày của giảng viên.
+
+Chạy `python -m scripts.check_report_assets` để phát hiện hình thiếu hoặc danh sách hình LaTeX không khớp Markdown. [Hướng dẫn bàn giao IE105](docs/huong-dan-ban-giao-ie105.md) nêu thành phần, nguồn thực nghiệm và các bước cần xác nhận; workflow còn lưu artifact `ie105-source-bundle` để nhóm tải nguồn và PDF cùng nhau.
 
 Để tái tạo biểu đồ phân bố lớp và ASR theo seed: `python -m scripts.plot_report_details`. Nguồn tương ứng là `reports/gtsrb-dataset-audit.json` từ artifact audit và `reports/e2-per-run.csv`. Năm ảnh mẫu được trích từ artifact audit GTSRB; kiểm tra điều kiện sử dụng dữ liệu trước khi phát hành báo cáo.
 
@@ -86,5 +88,6 @@ Các frame cùng class/track được chia cùng tập. Tập train chính thứ
 Các kết quả trước đây trong `reports/results-2026-12-09.md` sử dụng patch 3×3, không áp dụng cho cấu hình 4×4 mới. Mỗi run mới ghi `dataset-manifests.json`; mã kiểm tra chỉ số, track và nhãn mẫu poison trước khi huấn luyện.
 
 [Kiểm chứng BA-43](reports/ba43-validation.md) tái sử dụng CSV 4×4 trước/sau defense, bổ sung hash checkpoint và kiểm tra mẫu số theo manifest test. Khi trích ZIP artifact hiện đại, dùng `python -m scripts.extract_metrics <seed42.zip> <seed123.zip> <seed2026.zip> --verify-checkpoints --output outputs/verified-4x4-metrics.csv` trong venv đã kích hoạt. Đây là xác minh số liệu đã đo; không chạy lại huấn luyện hoặc đánh giá ảnh. Lệnh lịch sử không có cờ xác minh vẫn được hỗ trợ.
+
 
 
