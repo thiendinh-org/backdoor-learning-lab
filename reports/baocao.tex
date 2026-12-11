@@ -404,6 +404,18 @@ và 2.760 defense, theo
 audit}. Tỷ lệ phân chia được đặt theo số track chứ không trực tiếp theo
 số ảnh; tập test chính thức được giữ riêng và không có trong hình này.
 
+\begin{figure}
+\centering
+\includegraphics{split-class-distribution-42.pdf}
+\caption{Phân bố 43 lớp trong từng tập sau chia ở seed 42}
+\end{figure}
+
+Phân bố theo lớp và theo tập train, validation, defense ở seed 42 của
+run 4×4 lịch sử. Đếm từ manifest nhãn và \texttt{splits.json} trong
+artifact run 48490946030; \href{split-class-counts-4x4.csv}{CSV đếm theo
+lớp} được tạo lại bằng \texttt{scripts.plot\_report\_additional}. Đây
+không phải phân bố của tập test.
+
 Ảnh RGB được resize 32×32 và chuyển thành tensor {[}0,1{]}. CNN gồm ba
 lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling
 sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra.
@@ -689,6 +701,17 @@ nghĩa tất cả hành vi backdoor đã biến mất. Ngược lại, accuracy 
 hai checkpoint đó lần lượt dựa trên 5.948 và 6.122 dự đoán đúng trong
 12.630 ảnh test sạch.
 
+\begin{figure}
+\centering
+\includegraphics{metric-counts-example-42.pdf}
+\caption{Ví dụ số đếm CA và ASR của attack seed 42}
+\end{figure}
+
+Ví dụ attack seed 42: CA = 5.948/12.630 trên test sạch; ASR =
+11.675/12.570 trên test non-target đã gắn patch. Hai thanh có mẫu số và
+điều kiện đầu vào khác nhau; phần đậm biểu diễn tử số, phần nhạt là các
+mẫu còn lại. Nguồn: \href{ba44-4x4-metrics.csv}{CSV 4×4}.
+
 Nhóm clean có ASR thấp hơn nhóm attack trong cả ba seed, phù hợp với
 nhận định trigger có liên quan đến hành vi được đo trong thiết lập này.
 Tuy nhiên, CA của clean cũng thấp và biến thiên đáng kể. Không nên diễn
@@ -698,6 +721,17 @@ hình chưa đạt mức chính xác sạch cao.
 
 \section{4.2. Thay đổi theo từng
 seed}\label{thay-ux111ux1ed5i-theo-tux1eebng-seed}
+
+\begin{figure}
+\centering
+\includegraphics{metrics-by-seed-4x4.pdf}
+\caption{CA và ASR theo mô hình và từng seed của run 4×4 lịch sử}
+\end{figure}
+
+Các điểm clean, attack và defense theo seed từ run 4×4 lịch sử, cùng tập
+test cho từng phép đo. Đường nối giúp theo dõi ba mô hình trong một
+seed; clean và attack là hai lượt huấn luyện riêng, còn defense bắt đầu
+từ checkpoint attack. Không trộn các điểm này với E2.
 
 \begin{longtable}[]{@{}
   >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
@@ -771,6 +805,16 @@ poisoning}\label{rq2-ux1ea3nh-hux1b0ux1edfng-cux1ee7a-tux1ef7-lux1ec7-poisoning}
 Run E2 mới dùng cùng commit và ba seed tại các mức 1\%, 5\%, 10\%; không
 trộn với run 4×4 10\% lịch sử hoặc run 3×3. CA và ASR trung bình (± SD
 mẫu, đơn vị \%) như sau:
+
+\begin{figure}
+\centering
+\includegraphics{e2-poison-counts.pdf}
+\caption{Số ảnh được chọn để poisoning trong các run E2}
+\end{figure}
+
+Mỗi run E2 có 18.600 ảnh train; ba tỷ lệ tương ứng 186, 930 và 1.860 ảnh
+được chọn, theo \href{results-e2-ratio.md}{kết quả E2}. Tỷ lệ được tính
+trên toàn bộ train và mẫu được chọn có nhãn gốc non-target.
 
 \begin{longtable}[]{@{}rrrrr@{}}
 \toprule\noalign{}

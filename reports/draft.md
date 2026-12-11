@@ -85,6 +85,10 @@ Phân bố nhãn của 26.640 ảnh train gốc và 12.630 ảnh test theo manif
 
 Số ảnh sau phân chia train gốc ở seed 42: 18.600 train, 5.280 validation và 2.760 defense, theo [artifact audit](https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48586049953). Tỷ lệ phân chia được đặt theo số track chứ không trực tiếp theo số ảnh; tập test chính thức được giữ riêng và không có trong hình này.
 
+![Phân bố 43 lớp trong từng tập sau chia ở seed 42](split-class-distribution-42.svg)
+
+Phân bố theo lớp và theo tập train, validation, defense ở seed 42 của run 4×4 lịch sử. Đếm từ manifest nhãn và `splits.json` trong artifact run 48490946030; [CSV đếm theo lớp](split-class-counts-4x4.csv) được tạo lại bằng `scripts.plot_report_additional`. Đây không phải phân bố của tập test.
+
 Ảnh RGB được resize 32×32 và chuyển thành tensor [0,1]. CNN gồm ba lớp convolution với 32, 64 và 128 kênh, ReLU sau mỗi lớp, max pooling sau hai lớp đầu, adaptive average pooling và lớp tuyến tính 43 đầu ra. Tối ưu Adam với learning rate 0,001 trong 20 epoch; fine-tuning dùng learning rate 0,0001 trong 5 epoch, batch size 128. Điều kiện attack chọn ngẫu nhiên các ảnh train non-target, gắn patch trắng 4×4 góc dưới phải (các kết quả cũ dùng 3×3 được báo riêng) và đổi nhãn sang target 0. Số lượng chọn bằng 10% kích thước train nếu đủ mẫu non-target. Mô hình clean và attack dùng cùng kiến trúc và cấu hình; defense bắt đầu từ checkpoint attack và chỉ dùng tập defense sạch. Từng giai đoạn chọn checkpoint theo CA validation. Các giá trị và lệnh cụ thể nằm trong cấu hình và README.
 
 ![Kiến trúc CNN dùng trong thực nghiệm GTSRB](cnn-architecture.svg)
@@ -211,9 +215,17 @@ CA validation trong năm epoch clean fine-tuning của ba checkpoint attack. Tr�
 
 Để minh họa cách đọc tỷ lệ, với seed 42, mô hình attack dự đoán target cho 11.675 trong 12.570 ảnh test non-target đã gắn trigger, tương ứng khoảng 92,88%. Sau defense, số này là 11.415 trên cùng mẫu số, khoảng 90,81%. Hai tỷ lệ được tính từ số đếm trong CSV; sự sụt giảm không có nghĩa tất cả hành vi backdoor đã biến mất. Ngược lại, accuracy sạch của hai checkpoint đó lần lượt dựa trên 5.948 và 6.122 dự đoán đúng trong 12.630 ảnh test sạch.
 
+![Ví dụ số đếm CA và ASR của attack seed 42](metric-counts-example-42.svg)
+
+Ví dụ attack seed 42: CA = 5.948/12.630 trên test sạch; ASR = 11.675/12.570 trên test non-target đã gắn patch. Hai thanh có mẫu số và điều kiện đầu vào khác nhau; phần đậm biểu diễn tử số, phần nhạt là các mẫu còn lại. Nguồn: [CSV 4×4](ba44-4x4-metrics.csv).
+
 Nhóm clean có ASR thấp hơn nhóm attack trong cả ba seed, phù hợp với nhận định trigger có liên quan đến hành vi được đo trong thiết lập này. Tuy nhiên, CA của clean cũng thấp và biến thiên đáng kể. Không nên diễn giải việc CA attack cao hơn CA clean trung bình là bằng chứng poisoning cải thiện mô hình nói chung: đây là ba lượt chạy với cùng test và mô hình chưa đạt mức chính xác sạch cao.
 
 ### 4.2. Thay đổi theo từng seed
+
+![CA và ASR theo mô hình và từng seed của run 4×4 lịch sử](metrics-by-seed-4x4.svg)
+
+Các điểm clean, attack và defense theo seed từ run 4×4 lịch sử, cùng tập test cho từng phép đo. Đường nối giúp theo dõi ba mô hình trong một seed; clean và attack là hai lượt huấn luyện riêng, còn defense bắt đầu từ checkpoint attack. Không trộn các điểm này với E2.
 
 | Seed | CA attack (%) | CA defense (%) | Δ CA (điểm %) | ASR attack (%) | ASR defense (%) | Δ ASR (điểm %) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -234,6 +246,10 @@ CA clean ở mức thấp và biến động 39,72–52,50%. Chỉ có ba seed; 
 ### 4.5. RQ2 — Ảnh hưởng của tỷ lệ poisoning
 
 Run E2 mới dùng cùng commit và ba seed tại các mức 1%, 5%, 10%; không trộn với run 4×4 10% lịch sử hoặc run 3×3. CA và ASR trung bình (± SD mẫu, đơn vị %) như sau:
+
+![Số ảnh được chọn để poisoning trong các run E2](e2-poison-counts.svg)
+
+Mỗi run E2 có 18.600 ảnh train; ba tỷ lệ tương ứng 186, 930 và 1.860 ảnh được chọn, theo [kết quả E2](results-e2-ratio.md). Tỷ lệ được tính trên toàn bộ train và mẫu được chọn có nhãn gốc non-target.
 
 | Tỷ lệ | CA attack | ASR attack | CA defense | ASR defense |
 | ---: | ---: | ---: | ---: | ---: |
