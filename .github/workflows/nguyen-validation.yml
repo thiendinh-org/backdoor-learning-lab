@@ -10,6 +10,7 @@ on:
       - scripts/check_checkpoint.py
       - scripts/poison_comparison.py
       - tests/test_clean_accuracy_nguyen.py
+      - tests/test_fine_tuning_pipeline.py
       - .github/workflows/nguyen-validation.yml
 permissions:
   contents: read

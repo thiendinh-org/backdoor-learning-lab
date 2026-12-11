@@ -35,6 +35,8 @@ py -3.11 -m venv .venv
 
 `check_environment` import đủ thư viện, in phiên bản và kiểm tra NumPy/pandas, PyYAML, Matplotlib headless, chuyển ảnh thành tensor và thiết bị PyTorch. `cuda_available=false` là kết quả bình thường với bản CPU; chỉ báo GPU hoạt động khi thực sự kiểm chứng được CUDA. `smoke_test` chạy forward/backward và một bước optimizer trên batch tổng hợp, không tải GTSRB. PyYAML phục vụ công cụ nghiên cứu; lệnh train hiện đọc JSON trong `configs/default.json`.
 
+Kiểm thử tích hợp [BA-42](reports/ba42-validation.md) chạy pipeline trên tập ảnh tổng hợp nhỏ để kiểm tra nạp checkpoint attack, fine-tune bằng tập defense sạch và lưu/nạp lại checkpoint defense; toàn bộ lệnh kiểm thử ở trên đã bao gồm phép kiểm này. Với một thư mục run đã có, dùng `python -m scripts.check_checkpoint <run_dir> --model defense` (Windows: `.\.venv\Scripts\python.exe -m scripts.check_checkpoint <run_dir> --model defense`) để kiểm tra nạp checkpoint và logits hữu hạn. Đây là suy luận tổng hợp, không đo lại CA/ASR trên GTSRB.
+
 Sau khi các kiểm tra môi trường qua, trên Linux dùng môi trường đã kích hoạt:
 
 ```bash
