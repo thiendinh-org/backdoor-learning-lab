@@ -5,6 +5,9 @@ on:
       - reports/draft.md
       - reports/baocao.tex
       - reports/ca-asr-4x4.svg
+      - reports/cnn-architecture.svg
+      - reports/poisoning-schematic.svg
+      - reports/e2-ratio.svg
       - scripts/build_report_latex.py
       - .github/workflows/latex-report.yml
   push:
@@ -12,6 +15,9 @@ on:
     paths:
       - reports/baocao.tex
       - reports/ca-asr-4x4.svg
+      - reports/cnn-architecture.svg
+      - reports/poisoning-schematic.svg
+      - reports/e2-ratio.svg
       - .github/workflows/latex-report.yml
 permissions:
   contents: read
@@ -28,7 +34,9 @@ jobs:
       - name: Build PDF and table of contents
         run: |
           cd reports
-          rsvg-convert --format=pdf --output=ca-asr-4x4.pdf ca-asr-4x4.svg
+          for figure in ca-asr-4x4 cnn-architecture poisoning-schematic e2-ratio; do
+            rsvg-convert --format=pdf --output="$figure.pdf" "$figure.svg"
+          done
           xelatex -interaction=nonstopmode -halt-on-error baocao.tex
           xelatex -interaction=nonstopmode -halt-on-error baocao.tex
       - uses: actions/upload-artifact@v4
@@ -38,3 +46,4 @@ jobs:
             reports/baocao.pdf
             reports/baocao.log
           if-no-files-found: error
+
