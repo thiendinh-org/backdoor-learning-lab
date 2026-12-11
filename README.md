@@ -35,6 +35,8 @@ py -3.11 -m venv .venv
 
 `check_environment` import đủ thư viện, in phiên bản và kiểm tra NumPy/pandas, PyYAML, Matplotlib headless, chuyển ảnh thành tensor và thiết bị PyTorch. `cuda_available=false` là kết quả bình thường với bản CPU; chỉ báo GPU hoạt động khi thực sự kiểm chứng được CUDA. `smoke_test` chạy forward/backward và một bước optimizer trên batch tổng hợp, không tải GTSRB. PyYAML phục vụ công cụ nghiên cứu; lệnh train hiện đọc JSON trong `configs/default.json`.
 
+Kiểm thử tích hợp [BA-42](reports/ba42-validation.md) chạy pipeline trên tập ảnh tổng hợp nhỏ để kiểm tra nạp checkpoint attack, fine-tune bằng tập defense sạch và lưu/nạp lại checkpoint defense. Với thư mục run đã có, dùng `python -m scripts.check_checkpoint <run_dir> --model defense` để kiểm tra nạp checkpoint và logits hữu hạn; đây là suy luận tổng hợp, không đo lại CA/ASR trên GTSRB.
+
 Sau khi các kiểm tra môi trường qua, trên Linux dùng môi trường đã kích hoạt:
 
 ```bash
@@ -84,4 +86,5 @@ Các frame cùng class/track được chia cùng tập. Tập train chính thứ
 Các kết quả trước đây trong `reports/results-2026-12-09.md` sử dụng patch 3×3, không áp dụng cho cấu hình 4×4 mới. Mỗi run mới ghi `dataset-manifests.json`; mã kiểm tra chỉ số, track và nhãn mẫu poison trước khi huấn luyện.
 
 [Kiểm chứng BA-43](reports/ba43-validation.md) tái sử dụng CSV 4×4 trước/sau defense, bổ sung hash checkpoint và kiểm tra mẫu số theo manifest test. Khi trích ZIP artifact hiện đại, dùng `python -m scripts.extract_metrics <seed42.zip> <seed123.zip> <seed2026.zip> --verify-checkpoints --output outputs/verified-4x4-metrics.csv` trong venv đã kích hoạt. Đây là xác minh số liệu đã đo; không chạy lại huấn luyện hoặc đánh giá ảnh. Lệnh lịch sử không có cờ xác minh vẫn được hỗ trợ.
+
 
