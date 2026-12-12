@@ -9,8 +9,12 @@ on:
       - scripts/smoke_test.py
       - scripts/check_checkpoint.py
       - scripts/poison_comparison.py
+      - scripts/aggregate.py
+      - scripts/extract_metrics.py
+      - scripts/plot_metrics.py
       - tests/test_clean_accuracy_nguyen.py
       - tests/test_fine_tuning_pipeline.py
+      - tests/test_pipeline_artifacts.py
       - .github/workflows/nguyen-validation.yml
 permissions:
   contents: read
