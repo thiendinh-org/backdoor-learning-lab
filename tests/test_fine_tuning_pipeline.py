@@ -70,17 +70,36 @@ class FineTuningPipelineTests(unittest.TestCase):
                 self.assertIs(loader.dataset.base, datasets['train'])
                 self.assertIs(validation.dataset.base, datasets['train'])
                 initial = {key: value.detach().clone() for key, value in model.state_dict().items()}
+                generator_state = loader.generator.get_state().clone()
+                run_dir = next(output.iterdir())
+                saved_splits = json.loads((run_dir / 'splits.json').read_text(encoding='utf8'))
+                self.assertEqual(validation.dataset.indices, saved_splits['splits']['validation'])
+                self.assertFalse(validation.dataset.poison_indices)
+                if phase in ('clean', 'attack'):
+                    self.assertIsInstance(model, experiment.CNN)
+                    self.assertEqual(loader.dataset.indices, saved_splits['splits']['train'])
+                    self.assertEqual(loader.batch_size, config['batch_size'])
+                    self.assertEqual((epochs, lr, str(device), patience),
+                                     (config['epochs'], config['lr'], 'cpu', None))
+                    if phase == 'clean':
+                        self.assertFalse(loader.dataset.poison_indices)
+                    else:
+                        self.assertEqual(loader.dataset.poison_indices, set(saved_splits['poison_indices']))
+                        self.assertTrue(loader.dataset.poison_indices)
+                        for key in initial:
+                            torch.testing.assert_close(initial[key], calls[0]['initial'][key], rtol=0, atol=0)
+                        self.assertTrue(any(not torch.equal(initial[key], calls[0]['final'][key])
+                                            for key in initial), 'attack must not warm-start from clean weights')
+                        self.assertTrue(torch.equal(generator_state, calls[0]['generator_state']))
+                        self.assertIs(validation, calls[0]['validation_loader'])
                 if phase == 'defense':
-                    run_dir = next(output.iterdir())
                     saved_attack = real_load(run_dir / 'attack.pt', map_location='cpu', weights_only=True)
                     for key in initial:
                         torch.testing.assert_close(initial[key], saved_attack[key], rtol=0, atol=0)
-                    splits = json.loads((run_dir / 'splits.json').read_text(encoding='utf8'))['splits']
+                    splits = saved_splits['splits']
                     self.assertEqual(loader.dataset.indices, splits['defense'])
                     self.assertEqual(loader.dataset.mode, 'clean')
                     self.assertFalse(loader.dataset.poison_indices)
-                    self.assertFalse(validation.dataset.poison_indices)
-                    self.assertEqual(validation.dataset.indices, splits['validation'])
                     self.assertFalse(set(splits['defense']) & set(splits['train']))
                     self.assertFalse(set(splits['defense']) & set(splits['validation']))
                     self.assertEqual((epochs, lr), (config['defense_epochs'], config['defense_lr']))
@@ -90,7 +109,8 @@ class FineTuningPipelineTests(unittest.TestCase):
                 finally:
                     training = False
                 final = {key: value.detach().clone() for key, value in model.state_dict().items()}
-                calls.append({'phase': phase, 'initial': initial, 'final': final})
+                calls.append({'phase': phase, 'initial': initial, 'final': final,
+                              'generator_state': generator_state, 'validation_loader': validation})
                 return history
 
             arguments = ['experiment', '--config', str(config_path), '--output', str(output)]
@@ -108,6 +128,9 @@ class FineTuningPipelineTests(unittest.TestCase):
             attack_loads = [call for call in load_checkpoint.call_args_list if Path(call.args[0]).name == 'attack.pt']
             self.assertTrue(attack_loads, 'defense must read its saved parent checkpoint')
             self.assertTrue(all(call.kwargs.get('weights_only') is True for call in attack_loads))
+            attack = calls[1]
+            self.assertTrue(any(not torch.equal(attack['initial'][key], attack['final'][key])
+                                for key in attack['initial']), 'attack training must update parameters')
             defense = calls[-1]
             self.assertTrue(any(not torch.equal(defense['initial'][key], defense['final'][key])
                                 for key in defense['initial']), 'fine-tuning must update parameters')
@@ -118,6 +141,15 @@ class FineTuningPipelineTests(unittest.TestCase):
             self.assertEqual(loss_classes, [metadata['loss_function']] * 3)
             for key, value in config.items():
                 self.assertEqual(metadata['config'][key], value)
+            restored_attack = experiment.CNN().cpu().eval()
+            restored_attack.load_state_dict(real_load(run_dir / 'attack.pt', map_location='cpu', weights_only=True),
+                                            strict=True)
+            for key, value in restored_attack.state_dict().items():
+                torch.testing.assert_close(value, attack['final'][key], rtol=0, atol=0)
+            with torch.inference_mode():
+                attack_logits = restored_attack(torch.zeros(2, 3, 32, 32))
+            self.assertEqual(tuple(attack_logits.shape), (2, 43))
+            self.assertTrue(torch.isfinite(attack_logits).all())
             history = json.loads((run_dir / 'defense-history.json').read_text(encoding='utf8'))
             self.assertEqual(len(history), config['defense_epochs'])
             self.assertTrue(all(math.isfinite(row['loss']) and math.isfinite(row['validation_ca']) for row in history))

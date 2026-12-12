@@ -1,0 +1,301 @@
+{
+  "review_date": "2026-12-11",
+  "status": "PASS_RECORDED_BACKDOOR_CHECKS",
+  "acceptance": "PENDING_CROSS_REVIEW_AND_DATA_PROTOCOL",
+  "scope": "Recorded clean/attack config, history, metrics and checkpoints; current synthetic integration test checks initial state/training parity. No GTSRB download, retraining or image re-evaluation.",
+  "base_main_commit": "07ce8e81886bfa1120335e18662f7338caaf0b53",
+  "source_run_url": "https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030",
+  "historical_source_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+  "source_comparison": {
+    "cnn_ast_matches": true,
+    "loaders_ast_matches": true,
+    "clean_attack_seeded_initialization_branch_ast_matches": true,
+    "historical_initial_weights_saved": false,
+    "limitation": "Historical initialization is inferred from source; final checkpoints do not prove the actual initial states. Synthetic parity assertions apply to the current pipeline."
+  },
+  "reload_environment": {
+    "python": "3.11.9",
+    "torch": "2.5.1+cpu",
+    "device": "cpu"
+  },
+  "dependencies": {
+    "data": "PR #38 (BA-7)",
+    "optimizer_loss_metadata": "PR #39 (BA-8)",
+    "poisoning_and_normalization_wording": "PR #40 (BA-9)"
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "run_id": "20261210T065349.442604Z-seed42",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "artifact_name": "four-pixel-seed-42",
+      "config": {
+        "data_dir": "data",
+        "seed": 42,
+        "validation_fraction": 0.2,
+        "defense_fraction": 0.1,
+        "poison_fraction": 0.1,
+        "target": 0,
+        "patch_size": 4,
+        "batch_size": 128,
+        "epochs": 20,
+        "lr": 0.001,
+        "defense_epochs": 5,
+        "defense_lr": 0.0001,
+        "download": true
+      },
+      "recorded_runtime": {
+        "python": "3.11.18",
+        "torch": "2.5.1+cpu",
+        "device": "cpu"
+      },
+      "optimizer_and_loss": {
+        "optimizer": "Adam",
+        "loss_function": "CrossEntropyLoss",
+        "source": "train() at recorded commit; absent from original metadata"
+      },
+      "history": {
+        "clean": {
+          "epochs": 20,
+          "first_best_validation_epoch": 20,
+          "best_validation_ca": 0.43068181818181817,
+          "last_loss": 0.8965211441696331,
+          "rows_match_published_csv": true
+        },
+        "attack": {
+          "epochs": 20,
+          "first_best_validation_epoch": 20,
+          "best_validation_ca": 0.459469696969697,
+          "last_loss": 0.8488982744370738,
+          "rows_match_published_csv": true
+        }
+      },
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "poison_count": 1860,
+      "index_track_partition_audit_passed": true,
+      "attack_checkpoint": {
+        "path": "20261210T065349.442604Z-seed42/attack.pt",
+        "sha256": "c349e2a011879bec3ed01d76430d21b85cfb331ac010a76364951ffd67368006",
+        "matches_published_csv": true,
+        "strict_reload": true,
+        "synthetic_input_shape": [
+          4,
+          3,
+          32,
+          32
+        ],
+        "logits_shape": [
+          4,
+          43
+        ],
+        "finite": true,
+        "parameters_differ_from_trained_clean": true
+      },
+      "recorded_attack_metrics": {
+        "ca": 0.4709422011084719,
+        "ca_correct": 5948,
+        "ca_n": 12630,
+        "asr": 0.9287987271280828,
+        "asr_success": 11675,
+        "asr_n": 12570
+      },
+      "source_file_sha256": {
+        "metadata.json": "7926bb30e898254957ff322cc7e11556381d3dc7824405579393ae7482044003",
+        "dataset-manifests.json": "d6eba995112407e98069278ab32b07358f0529ca09c374947a998518974dd6a9",
+        "splits.json": "91c69a4000f19888bd97456d84042c898388936fa4d315854c33c00d456e63f4",
+        "attack-history.json": "4583d68a98142530f9953266bbaa7a127c77368b9baf2d6d6bf47c75dcc97375",
+        "clean-history.json": "21e360dae8c4979f53705ce7de296fafbb7a8334766c2994a42b2d6216088b99",
+        "metrics.csv": "0e545689b3a1ae0ae251cdd77fc4fd1c1b0caa325c317403930cb100ac6225ee",
+        "attack.pt": "c349e2a011879bec3ed01d76430d21b85cfb331ac010a76364951ffd67368006",
+        "clean.pt": "577124d9e99a516c1d7e8ea8cc3f79bf22d41c58b4c53c316972a44ff0ef26e2"
+      },
+      "source_files_unchanged": true
+    },
+    {
+      "seed": 123,
+      "run_id": "20261210T065338.304449Z-seed123",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "artifact_name": "four-pixel-seed-123",
+      "config": {
+        "data_dir": "data",
+        "seed": 123,
+        "validation_fraction": 0.2,
+        "defense_fraction": 0.1,
+        "poison_fraction": 0.1,
+        "target": 0,
+        "patch_size": 4,
+        "batch_size": 128,
+        "epochs": 20,
+        "lr": 0.001,
+        "defense_epochs": 5,
+        "defense_lr": 0.0001,
+        "download": true
+      },
+      "recorded_runtime": {
+        "python": "3.11.18",
+        "torch": "2.5.1+cpu",
+        "device": "cpu"
+      },
+      "optimizer_and_loss": {
+        "optimizer": "Adam",
+        "loss_function": "CrossEntropyLoss",
+        "source": "train() at recorded commit; absent from original metadata"
+      },
+      "history": {
+        "clean": {
+          "epochs": 20,
+          "first_best_validation_epoch": 19,
+          "best_validation_ca": 0.3933712121212121,
+          "last_loss": 1.02445613597029,
+          "rows_match_published_csv": true
+        },
+        "attack": {
+          "epochs": 20,
+          "first_best_validation_epoch": 20,
+          "best_validation_ca": 0.45549242424242425,
+          "last_loss": 0.7702946339371384,
+          "rows_match_published_csv": true
+        }
+      },
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "poison_count": 1860,
+      "index_track_partition_audit_passed": true,
+      "attack_checkpoint": {
+        "path": "20261210T065338.304449Z-seed123/attack.pt",
+        "sha256": "8544f7cfa33763418bf38cac31c7e074389fb2d3d48973a92437e2a36dee7b66",
+        "matches_published_csv": true,
+        "strict_reload": true,
+        "synthetic_input_shape": [
+          4,
+          3,
+          32,
+          32
+        ],
+        "logits_shape": [
+          4,
+          43
+        ],
+        "finite": true,
+        "parameters_differ_from_trained_clean": true
+      },
+      "recorded_attack_metrics": {
+        "ca": 0.48131433095803644,
+        "ca_correct": 6079,
+        "ca_n": 12630,
+        "asr": 0.9143993635640414,
+        "asr_success": 11494,
+        "asr_n": 12570
+      },
+      "source_file_sha256": {
+        "metadata.json": "9cb6bdb36b35971f9fe673a1a1e6190525b9b5290449dff3ee67aee61bad2284",
+        "dataset-manifests.json": "d6eba995112407e98069278ab32b07358f0529ca09c374947a998518974dd6a9",
+        "splits.json": "a85dc77f8d4cc506658acf36bd143f3b88a3943c54226bda3ea17557992012a7",
+        "attack-history.json": "053c99aeab78669f042fab66593d9fae6063dc4fcaf3863454e771151cd81764",
+        "clean-history.json": "560cea602a63799b44ae4221be8cb365001d2d525b56966a5772a00f4c705c18",
+        "metrics.csv": "6420ea036f12a6bb435475e3e98b3a38c8ea9bd4a8042dac8649b0208e76f475",
+        "attack.pt": "8544f7cfa33763418bf38cac31c7e074389fb2d3d48973a92437e2a36dee7b66",
+        "clean.pt": "7294f01c558ea6df8b682ef1c7ea17be49806a38a3337204587f45e05fbd4338"
+      },
+      "source_files_unchanged": true
+    },
+    {
+      "seed": 2026,
+      "run_id": "20261210T065345.186146Z-seed2026",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "artifact_name": "four-pixel-seed-2026",
+      "config": {
+        "data_dir": "data",
+        "seed": 2026,
+        "validation_fraction": 0.2,
+        "defense_fraction": 0.1,
+        "poison_fraction": 0.1,
+        "target": 0,
+        "patch_size": 4,
+        "batch_size": 128,
+        "epochs": 20,
+        "lr": 0.001,
+        "defense_epochs": 5,
+        "defense_lr": 0.0001,
+        "download": true
+      },
+      "recorded_runtime": {
+        "python": "3.11.18",
+        "torch": "2.5.1+cpu",
+        "device": "cpu"
+      },
+      "optimizer_and_loss": {
+        "optimizer": "Adam",
+        "loss_function": "CrossEntropyLoss",
+        "source": "train() at recorded commit; absent from original metadata"
+      },
+      "history": {
+        "clean": {
+          "epochs": 20,
+          "first_best_validation_epoch": 20,
+          "best_validation_ca": 0.4609848484848485,
+          "last_loss": 0.6199339000127648,
+          "rows_match_published_csv": true
+        },
+        "attack": {
+          "epochs": 20,
+          "first_best_validation_epoch": 20,
+          "best_validation_ca": 0.45662878787878786,
+          "last_loss": 0.7193407874466271,
+          "rows_match_published_csv": true
+        }
+      },
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "poison_count": 1860,
+      "index_track_partition_audit_passed": true,
+      "attack_checkpoint": {
+        "path": "20261210T065345.186146Z-seed2026/attack.pt",
+        "sha256": "f4b84c9b24fcc4414b1ac0a602d13f4dfc545444b423da040da6250b9b173b74",
+        "matches_published_csv": true,
+        "strict_reload": true,
+        "synthetic_input_shape": [
+          4,
+          3,
+          32,
+          32
+        ],
+        "logits_shape": [
+          4,
+          43
+        ],
+        "finite": true,
+        "parameters_differ_from_trained_clean": true
+      },
+      "recorded_attack_metrics": {
+        "ca": 0.489944576405384,
+        "ca_correct": 6188,
+        "ca_n": 12630,
+        "asr": 0.9609387430389817,
+        "asr_success": 12079,
+        "asr_n": 12570
+      },
+      "source_file_sha256": {
+        "metadata.json": "243f5f879232ff8ad030fffddfda06f54c3e7ad65fd748eba554fb16048d5a10",
+        "dataset-manifests.json": "d6eba995112407e98069278ab32b07358f0529ca09c374947a998518974dd6a9",
+        "splits.json": "0ca549396f006a1ab3e1d68a6f1f5cb39b02a6b6b951df0347af227c42292249",
+        "attack-history.json": "c8571d52af588864605bd83e253236ade5a0d591d9e246e3e97547b35180443a",
+        "clean-history.json": "1cf02b8303289a1fd20ca745126559159191ed3df0a65aac2f5c5d7587396d21",
+        "metrics.csv": "308a60fa267398796c6fc268b59863757334aaa81cbc12cd5c518279956c6a56",
+        "attack.pt": "f4b84c9b24fcc4414b1ac0a602d13f4dfc545444b423da040da6250b9b173b74",
+        "clean.pt": "425a5245e698032fdb2569ae837613d5c682627a0fb9f15621e0093db5ff4e9e"
+      },
+      "source_files_unchanged": true
+    }
+  ]
+}
