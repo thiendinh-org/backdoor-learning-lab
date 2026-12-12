@@ -1,12 +1,14 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-%
 \documentclass[
   11pt,
   a4paper,
-]{book}
+  oneside]{book}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -20,7 +22,7 @@
 \usepackage{lmodern}
 \ifPDFTeX\else
   % xetex/luatex font selection
-  \setmainfont[]{Noto Serif}
+  \setmainfont[]{Latin Modern Roman}
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -38,85 +40,47 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\newenvironment{Shaded}{}{}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
-\newcommand{\ExtensionTok}[1]{#1}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{#1}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{#1}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
 \usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{tikz}
 \usetikzlibrary{positioning}
 \usepackage{float}
 \floatplacement{figure}{H}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\thefigure}{\arabic{figure}}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={Nghiên cứu BadNets và clean fine-tuning trên GTSRB},
   hidelinks,
@@ -140,7 +104,8 @@
 \begin{flushleft}
 Giảng viên hướng dẫn: \dotfill\\[0.7cm]
 Lớp: \dotfill\\[0.7cm]
-Thành viên thực hiện: \dotfill\\[0.7cm]
+Thành viên và MSSV: \dotfill\\[0.7cm]
+\hspace*{4cm}\dotfill\\[0.7cm]
 \hspace*{4cm}\dotfill
 \end{flushleft}
 \vfill
@@ -149,33 +114,28 @@ Thành viên thực hiện: \dotfill\\[0.7cm]
 
 {
 \setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
 \tableofcontents
 \listoffigures
 }
 \mainmatter
-\textbf{Trạng thái:} Báo cáo đang chờ review chéo. Bảng 4×4 được tổng
-hợp từ CSV theo từng run; manifest và các chỉ số split đã được đối chiếu
-với artifacts.
-\href{https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48493770891}{Audit
-RGB riêng} kiểm tra ảnh trùng hoàn toàn; kết quả chưa xác nhận ảnh gần
-giống hoặc tính đúng đắn độc lập của nhãn. Cần review lại nguồn, số liệu
-và bản bàn giao trước khi nghiệm thu.
-
 \chapter{Tóm tắt}\label{tuxf3m-tux1eaft}
 
-Báo cáo khảo sát một tấn công backdoor kiểu BadNets trên tập biển báo
-GTSRB và đánh giá clean fine-tuning như một phòng thủ cơ sở. CNN 43 lớp
-được huấn luyện trong ba điều kiện: sạch, dữ liệu train bị gắn patch
-trắng 4×4 và mô hình backdoor được fine-tune bằng tập sạch tách riêng.
-Với ba seed, clean accuracy (CA) trung bình của mô hình sạch là 45,43\%;
-attack success rate (ASR) trung bình của mô hình tấn công là 93,47\% và
-sau fine-tuning là 91,45\%. Kết quả không cho thấy backdoor bị loại bỏ;
-CA sạch thấp, số seed hạn chế và chỉ một cấu hình tấn công làm giới hạn
-khả năng khái quát. Các số liệu này là của run 4×4, không phải run thăm
-dò 3×3 trước đó.
+Báo cáo khảo sát hành vi backdoor kiểu BadNets trên bài toán nhận dạng
+biển báo GTSRB và đánh giá clean fine-tuning bằng một tập dữ liệu sạch
+tách riêng. Mô hình CNN nhỏ (CNN-S) phân loại 43 nhóm biển báo. Trong
+thực nghiệm 4×4 ở tỷ lệ poisoning 10\%, mô hình sạch đạt độ chính xác
+trên ảnh sạch (CA) trung bình 45,43\% qua ba seed. Tỷ lệ ảnh có trigger
+bị dự đoán về lớp mục tiêu (ASR) là 0,37\% với mô hình sạch, 93,47\% với
+mô hình bị tấn công và 91,45\% sau fine-tuning. ASR giảm trung bình 2,02
+điểm phần trăm nhưng vẫn ở mức cao. Thực nghiệm thăm dò E2 trên CNN-S
+cho thấy ASR của mô hình bị tấn công lần lượt đạt 26,21\%, 87,20\% và
+93,17\% ở ba mức poisoning 1\%, 5\% và 10\%. Kết quả được diễn giải
+trong phạm vi một kiến trúc, một trigger và một tập test đã sử dụng qua
+các đợt đánh giá.
 
-\textbf{Từ khóa:} backdoor, BadNets, GTSRB, clean fine-tuning, clean
-accuracy, attack success rate.
+\textbf{Từ khóa:} backdoor, BadNets, GTSRB, clean fine-tuning, CA, ASR.
 
 \chapter{Chương 1. Tổng quan}\label{chux1b0ux1a1ng-1.-tux1ed5ng-quan}
 
@@ -207,30 +167,26 @@ trong mọi hoàn cảnh. Nghiên cứu cần đặt CA và ASR cạnh nhau, kè
 \section{1.2. Mục tiêu, câu hỏi và phạm
 vi}\label{mux1ee5c-tiuxeau-cuxe2u-hux1ecfi-vuxe0-phux1ea1m-vi}
 
-Mục tiêu là xây dựng một thí nghiệm có thể tái lập trên GTSRB, so sánh
-một CNN sạch, một CNN bị poisoning theo BadNets và checkpoint của mô
-hình đó sau clean fine-tuning. Theo Wiki, nghiên cứu đặt ba câu hỏi: RQ1
---- backdoor ảnh hưởng dự đoán sạch và có trigger như thế nào? RQ2 ---
-tỷ lệ poisoning ảnh hưởng CA/ASR ra sao? RQ3 --- fine-tuning thay đổi
-CA/ASR như thế nào? Run lịch sử dùng tỷ lệ 10\%; thí nghiệm E2 mới khảo
-sát ba tỷ lệ và chờ review. Phạm vi gồm một kiến trúc, một vị trí patch,
-một lớp mục tiêu và các tỷ lệ được khảo sát; do đó không đại diện mọi
-loại backdoor. Kết quả chính dưới đây dùng patch 4×4 theo BA-9 và BA-32;
-run 3×3 trước đó là kết quả thăm dò riêng.
+Nghiên cứu đánh giá một CNN-S trên ảnh biển báo GTSRB dưới ba điều kiện:
+huấn luyện sạch, huấn luyện với dữ liệu bị can thiệp theo BadNets và
+clean fine-tuning từ checkpoint của mô hình bị tấn công.
 
-RQ1 so sánh hành vi clean và attack trên ảnh sạch và có trigger, với
-baseline sạch làm đối chứng. RQ2 khảo sát thay đổi tỷ lệ poisoning trong
-các điều kiện được kiểm soát; E2 thăm dò ba mức và chờ review. RQ3 so
-sánh attack và defense theo cùng seed và cùng tập test, đồng thời xem
-xét từng seed thay vì chỉ nhìn một giá trị trung bình. Baseline sạch yếu
-giới hạn tính hữu dụng thực tế của mọi kết luận.
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RQ1.} Backdoor thay đổi hành vi dự đoán ra sao? So sánh CA và
+  ASR của mô hình sạch với mô hình bị tấn công trong run 4×4 ở tỷ lệ
+  poisoning 10\%.
+\item
+  \textbf{RQ2.} CA và ASR thay đổi thế nào ở các mức poisoning 1\%, 5\%
+  và 10\%? Dùng thí nghiệm thăm dò E2 với ba seed ở mỗi mức.
+\item
+  \textbf{RQ3.} Clean fine-tuning thay đổi CA và ASR ra sao? So sánh
+  checkpoint trước và sau phòng thủ theo từng seed.
+\end{itemize}
 
-Giới hạn thực nghiệm là phân loại ảnh tĩnh đã resize, một target cố
-định, một patch và một CNN nhỏ. Thí nghiệm không đo tác động trên xe
-thật, không chứng minh an toàn vận hành và không kiểm tra năng lực chống
-mọi trigger, mọi tỷ lệ poisoning hay attacker biết trước chính xác
-defense. Tên lớp mục tiêu là chỉ số 0 trong GTSRB; các kết luận không
-phụ thuộc việc diễn giải tên biển báo khi chỉ xét chỉ số lớp.
+Phạm vi đánh giá gồm ảnh tĩnh, một kiến trúc CNN nhỏ, một kiểu trigger
+và một lớp đích. Số liệu từ run patch 3×3 thuộc đợt thăm dò riêng.
 
 \section{1.3. Đóng góp và bố
 cục}\label{ux111uxf3ng-guxf3p-vuxe0-bux1ed1-cux1ee5c}
@@ -311,20 +267,19 @@ target là 0, và tỷ lệ 10\% lấy mẫu số là toàn bộ tập train c�
 không phải chỉ số ảnh non-target. Các mẫu đã thuộc target không được
 chọn để poisoning.
 
-Clean fine-tuning, Fine-Pruning và Neural Cleanse có vai trò khác nhau
-trong báo cáo. Fine-tuning dùng dữ liệu sạch để cập nhật mô hình;
-Fine-Pruning kết hợp pruning và fine-tuning; Neural Cleanse là hướng
-phân tích trigger nghi ngờ và giảm thiểu {[}2{]}, {[}4{]}. Nhóm không
-chạy Fine-Pruning hoặc Neural Cleanse trong bảng kết quả, do đó không
-thể suy ra phương pháp nào tốt hơn từ các số liệu này.
+Clean fine-tuning được chọn làm phương pháp phòng thủ cơ sở vì có thể áp
+dụng trực tiếp lên checkpoint đã huấn luyện với một tập sạch có nhãn.
+Phương pháp này cho phép đo ảnh hưởng của việc huấn luyện tiếp trong
+cùng kiến trúc.
 
 \section{2.4. Tổng quan phương pháp liên
 quan}\label{tux1ed5ng-quan-phux1b0ux1a1ng-phuxe1p-liuxean-quan}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Nguồn
@@ -351,6 +306,7 @@ của nhóm \\
 NIST AI 100-2e2025 {[}6{]} & Phân loại và thuật ngữ adversarial ML & Mô
 tả giai đoạn, mục tiêu và khả năng attacker \\
 \end{longtable}
+}
 
 Không gán các kết quả trong bài gốc cho thực nghiệm nhóm. Khác biệt về
 dữ liệu, kiến trúc, khả năng attacker và dữ liệu sạch làm các con số
@@ -364,7 +320,8 @@ hình}\label{dux1eef-liux1ec7u-vuxe0-muxf4-huxecnh}
 
 \begin{figure}
 \centering
-\includegraphics{gtsrb-samples.png}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Năm ảnh mẫu GTSRB
+với nhãn 0 đến 4}]{gtsrb-samples.png}}
 \caption{Năm ảnh mẫu GTSRB với nhãn 0 đến 4}
 \end{figure}
 
@@ -383,7 +340,8 @@ provenance của tập sạch vẫn cần được xem xét.
 
 \begin{figure}
 \centering
-\includegraphics{gtsrb-class-distribution.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Số ảnh theo từng
+lớp trong manifest GTSRB}]{gtsrb-class-distribution.pdf}}
 \caption{Số ảnh theo từng lớp trong manifest GTSRB}
 \end{figure}
 
@@ -394,7 +352,8 @@ diện mọi phiên bản GTSRB.
 
 \begin{figure}
 \centering
-\includegraphics{gtsrb-split-42.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Số ảnh train,
+validation và defense sau chia theo track}]{gtsrb-split-42.pdf}}
 \caption{Số ảnh train, validation và defense sau chia theo track}
 \end{figure}
 
@@ -406,12 +365,13 @@ số ảnh; tập test chính thức được giữ riêng và không có trong 
 
 \begin{figure}
 \centering
-\includegraphics{split-class-distribution-42.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Phân bố 43 lớp
+trong từng tập sau chia ở seed 42}]{split-class-distribution-42.pdf}}
 \caption{Phân bố 43 lớp trong từng tập sau chia ở seed 42}
 \end{figure}
 
 Phân bố theo lớp và theo tập train, validation, defense ở seed 42 của
-run 4×4 lịch sử. Đếm từ manifest nhãn và \texttt{splits.json} trong
+đợt 4×4 ban đầu. Đếm từ manifest nhãn và \texttt{splits.json} trong
 artifact run 48490946030; \href{split-class-counts-4x4.csv}{CSV đếm theo
 lớp} được tạo lại bằng \texttt{scripts.plot\_report\_additional}. Đây
 không phải phân bố của tập test.
@@ -431,7 +391,8 @@ hình và README.
 
 \begin{figure}
 \centering
-\includegraphics{cnn-architecture.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Kiến trúc CNN dùng
+trong thực nghiệm GTSRB}]{cnn-architecture.pdf}}
 \caption{Kiến trúc CNN dùng trong thực nghiệm GTSRB}
 \end{figure}
 
@@ -442,9 +403,10 @@ trung gian theo tỷ lệ.
 Cấu hình được dùng để lý giải kết quả, thay vì suy ngược từ các giá trị
 trên test:
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Thành phần
@@ -466,6 +428,7 @@ Chọn mẫu poison & 10\% kích thước train, chọn trong các mẫu non-tar
 khi đủ số lượng \\
 Chọn checkpoint & CA validation cao nhất trong các epoch đã chạy \\
 \end{longtable}
+}
 
 Tập clean, attack, defense và validation phục vụ các vai trò khác nhau.
 Clean và attack dùng cùng tập chỉ số train nhưng khác phiên bản dữ liệu
@@ -480,7 +443,8 @@ checkpoint}\label{phuxe2n-chia-poisoning-vuxe0-checkpoint}
 
 \begin{figure}
 \centering
-\includegraphics{poisoning-schematic.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Minh họa poisoning
+dirty-label và patch 4×4}]{poisoning-schematic.pdf}}
 \caption{Minh họa poisoning dirty-label và patch 4×4}
 \end{figure}
 
@@ -515,10 +479,8 @@ giá}\label{chux1ec9-sux1ed1-vuxe0-quy-truxecnh-ux111uxe1nh-giuxe1}
 Với tập test sạch \(T\), nhãn gốc \(y_i\), dự đoán \(f(x_i)\), lớp đích
 \(t\) và phép gắn trigger \(g\), hai chỉ số được định nghĩa:
 
-\[
-\mathrm{CA}=\frac{\sum_{i\in T}\mathbf{1}[f(x_i)=y_i]}{|T|},\qquad
-\mathrm{ASR}=\frac{\sum_{i\in T:y_i\ne t}\mathbf{1}[f(g(x_i))=t]}{|\{i\in T:y_i\ne t\}|}.
-\]
+\[\mathrm{CA}=\frac{\sum_{i\in T}\mathbf{1}[f(x_i)=y_i]}{|T|},\qquad
+\mathrm{ASR}=\frac{\sum_{i\in T:y_i\ne t}\mathbf{1}[f(g(x_i))=t]}{|\{i\in T:y_i\ne t\}|}.\]
 
 CA đo khả năng phân loại trên test sạch. ASR đo tỷ lệ ảnh test có nhãn
 gốc khác target bị dự đoán thành target sau khi gắn patch; các ảnh có
@@ -570,26 +532,31 @@ nhãn độc lập. Test chỉ dùng đánh giá cuối, không dùng chọn che
 tránh chọn tham số theo quan sát test rồi xem lại cùng tập là đánh giá
 độc lập.
 
-\section{3.5. Quy trình tái lập và đọc
-artifacts}\label{quy-truxecnh-tuxe1i-lux1eadp-vuxe0-ux111ux1ecdc-artifacts}
+\section{3.5. Thiết kế thăm dò theo tỷ lệ poisoning
+(E2)}\label{thiux1ebft-kux1ebf-thux103m-duxf2-theo-tux1ef7-lux1ec7-poisoning-e2}
 
-Sau khi cài môi trường theo \href{../README.md}{README}, có thể chạy
-từng seed với cấu hình trong repository:
+E2 gồm chín run, lấy từ ba mức 1\%, 5\%, 10\% và ba seed 42, 123, 2026
+tại mỗi mức. Các run dùng cùng commit \texttt{c9578f4}, cùng kiến trúc
+CNN-S, trigger, lớp đích và quy tắc chọn checkpoint theo CA validation.
+Với cùng một seed, các mức dùng cùng chỉ số chia dữ liệu. Mỗi run có
+18.600 ảnh train, tương ứng 186, 930 và 1.860 ảnh được chọn tại ba mức.
+Thống kê E2 được tổng hợp riêng với run 4×4 ở tỷ lệ 10\% trước đó.
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ src.experiment }\AttributeTok{{-}{-}config}\NormalTok{ configs/default.json }\AttributeTok{{-}{-}download} \AttributeTok{{-}{-}seed}\NormalTok{ 42}
-\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ src.experiment }\AttributeTok{{-}{-}config}\NormalTok{ configs/default.json }\AttributeTok{{-}{-}seed}\NormalTok{ 123}
-\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ src.experiment }\AttributeTok{{-}{-}config}\NormalTok{ configs/default.json }\AttributeTok{{-}{-}seed}\NormalTok{ 2026}
-\end{Highlighting}
-\end{Shaded}
+Tập test chính thức đã được dùng trong đợt trước. Trong E2, tập này phục
+vụ đánh giá sau khi chọn checkpoint trên validation. Vì tập test đã được
+quan sát, kết quả E2 được diễn giải như khảo sát thăm dò. Nguồn:
+\href{../configs/e2-preregistration.md}{thiết kế E2},
+\href{e2-per-run.csv}{CSV từng run} và
+\href{https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48582086394}{Actions
+run 48582086394}.
 
-Các lệnh này bắt đầu thí nghiệm mới và có thể mất thời gian tải dữ liệu,
-huấn luyện; kết quả mới không được tự động xem là trùng khớp kết quả đã
-báo cáo. Để tái lập chính xác một run lịch sử cần kiểm tra commit,
-dependency, thiết bị, dữ liệu và seed trong metadata của run, không chỉ
-chạy nhánh mới nhất. Tên output chứa run ID; mỗi output có metadata, chỉ
-số split và poison, lịch sử theo epoch, checkpoint và metrics. Các tệp
+\section{3.6. Hồ sơ tái lập và đọc
+artifacts}\label{hux1ed3-sux1a1-tuxe1i-lux1eadp-vuxe0-ux111ux1ecdc-artifacts}
+
+Mỗi thí nghiệm được định danh theo run ID. Để đối chiếu đợt 4×4 ban đầu
+cần dùng đúng commit, phiên bản thư viện, thiết bị, dữ liệu và seed ghi
+trong metadata. Tên output chứa run ID; mỗi output có metadata, chỉ số
+split và poison, lịch sử theo epoch, checkpoint và metrics. Các tệp
 metrics, cấu hình và chỉ số cần được giữ cùng run ID khi tổng hợp.
 
 Khi kiểm chứng, trước hết đối chiếu \texttt{metadata.json} với config và
@@ -620,18 +587,20 @@ hình tương ứng là
 
 \begin{figure}
 \centering
-\includegraphics{training-validation-4x4.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={CA validation qua
+20 epoch của clean và attack}]{training-validation-4x4.pdf}}
 \caption{CA validation qua 20 epoch của clean và attack}
 \end{figure}
 
 CA trên validation sạch trong quá trình huấn luyện clean và attack của
-run 4×4 lịch sử, chia theo ba seed. Đây là giá trị validation theo
+đợt 4×4 ban đầu, chia theo ba seed. Đây là giá trị validation theo
 epoch, không phải CA trên test. Checkpoint được chọn theo CA validation
 lớn nhất sau khi chạy đủ epoch.
 
 \begin{figure}
 \centering
-\includegraphics{training-loss-4x4.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Loss huấn luyện qua
+20 epoch của clean và attack}]{training-loss-4x4.pdf}}
 \caption{Loss huấn luyện qua 20 epoch của clean và attack}
 \end{figure}
 
@@ -641,7 +610,8 @@ loss để kết luận phương pháp nào tổng quát hóa tốt hơn.
 
 \begin{figure}
 \centering
-\includegraphics{defense-validation-4x4.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={CA validation trong
+năm epoch fine-tuning}]{defense-validation-4x4.pdf}}
 \caption{CA validation trong năm epoch fine-tuning}
 \end{figure}
 
@@ -651,6 +621,25 @@ không phải ASR hay hiệu quả defense trên test. Ba hình lịch sử trê
 tạo từ \url{history-4x4.csv}, trích từ chín tệp history trong artifacts
 của run 48490946030; commit và run ID lưu theo từng dòng.
 
+Trên mô hình sạch, CA validation tốt nhất theo seed 42, 123 và 2026 lần
+lượt là \textbf{43,07\% ở epoch 20}, \textbf{39,34\% ở epoch 19} và
+\textbf{46,10\% ở epoch 20}. Loss train giảm trong cả ba run, trong khi
+CA validation tốt nhất vẫn dưới 47\% và xuất hiện gần cuối lịch huấn
+luyện. Kết quả cho thấy baseline yếu đã thể hiện trên validation. Để
+chẩn đoán thêm, nhóm đánh giá lại checkpoint sạch seed 42 trên đúng
+split đã lưu, dùng ảnh sạch và cùng tiền xử lý. Checkpoint đạt
+\textbf{73,76\% trên train (13.719/18.600)} và \textbf{43,07\% trên
+validation (2.274/5.280)}, chênh \textbf{30,69 điểm phần trăm}. Đây là
+kiểm tra suy luận trên checkpoint đã lưu, thực hiện trên CPU với PyTorch
+2.14.1 và không dùng test. CA validation khớp log gốc. Xem
+\href{cnn-s-baseline-diagnostic.md}{biên bản đo baseline} để đối chiếu
+checkpoint, mẫu số và môi trường. Kết quả cho thấy khoảng cách tổng quát
+hóa ở seed 42 và mô hình còn sai trên nhiều ảnh train. Kiểm tra một
+checkpoint chưa đủ để xác định nguyên nhân. Global average pooling về
+1×1, tiền xử lý đầu vào và số epoch là các yếu tố có thể khảo sát riêng
+bằng validation.
+
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}rllrr@{}}
 \toprule\noalign{}
 Seed & Run ID & Mô hình & CA (\%) & ASR (\%) \\
@@ -668,7 +657,9 @@ Seed & Run ID & Mô hình & CA (\%) & ASR (\%) \\
 2026 & 20261210T065345.186146Z-seed2026 & Attack & 48,99 & 96,09 \\
 2026 & 20261210T065345.186146Z-seed2026 & Defense & 48,02 & 89,81 \\
 \end{longtable}
+}
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrr@{}}
 \toprule\noalign{}
 Mô hình & CA trung bình ± SD mẫu (\%) & ASR trung bình ± SD mẫu (\%) \\
@@ -680,10 +671,12 @@ Clean & 45,43 ± 6,50 & 0,37 ± 0,29 \\
 Attack & 48,07 ± 0,95 & 93,47 ± 2,38 \\
 Defense & 48,85 ± 1,06 & 91,45 ± 2,04 \\
 \end{longtable}
+}
 
 \begin{figure}
 \centering
-\includegraphics{ca-asr-4x4.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={CA và ASR 4×4 trên
+GTSRB}]{ca-asr-4x4.pdf}}
 \caption{CA và ASR 4×4 trên GTSRB}
 \end{figure}
 
@@ -703,7 +696,8 @@ hai checkpoint đó lần lượt dựa trên 5.948 và 6.122 dự đoán đúng
 
 \begin{figure}
 \centering
-\includegraphics{metric-counts-example-42.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Ví dụ số đếm CA và
+ASR của attack seed 42}]{metric-counts-example-42.pdf}}
 \caption{Ví dụ số đếm CA và ASR của attack seed 42}
 \end{figure}
 
@@ -719,28 +713,55 @@ giải việc CA attack cao hơn CA clean trung bình là bằng chứng poisoni
 cải thiện mô hình nói chung: đây là ba lượt chạy với cùng test và mô
 hình chưa đạt mức chính xác sạch cao.
 
+\textbf{Các cặp biển báo CNN-S nhầm nhiều nhất trên validation
+(checkpoint sạch, seed 42).} Trong 5.280 ảnh sạch, mô hình dự đoán sai
+3.006 ảnh. Bảng xếp theo số ảnh nhầm và đếm riêng từng chiều dự đoán. Số
+trong ngoặc là mã lớp GTSRB.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+Biển thật & Dự đoán thành & Số ảnh nhầm & Tổng ảnh của lớp thật \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+30 km/h (1) & 70 km/h (4) & 78 & 300 \\
+100 km/h (7) & 120 km/h (8) & 64 & 180 \\
+50 km/h (2) & 30 km/h (1) & 63 & 300 \\
+\end{longtable}
+}
+
+Mô hình đọc 30 thành 70 km/h ở 26,0\% số ảnh biển 30 km/h. Cặp 100 thành
+120 km/h có ít lỗi hơn về số lượng nhưng chiếm 35,6\% số ảnh biển 100
+km/h. Cùng hạng ba với cặp 50 thành 30 km/h là biển ``Được ưu tiên tại
+giao lộ kế tiếp'' (11) bị nhận thành ``Cảnh báo nguy hiểm chung'' (18),
+với 63 trên 180 ảnh.
+
 \section{4.2. Thay đổi theo từng
 seed}\label{thay-ux111ux1ed5i-theo-tux1eebng-seed}
 
 \begin{figure}
 \centering
-\includegraphics{metrics-by-seed-4x4.pdf}
-\caption{CA và ASR theo mô hình và từng seed của run 4×4 lịch sử}
+\pandocbounded{\includegraphics[keepaspectratio,alt={CA và ASR theo mô
+hình và từng seed của đợt 4×4 ban đầu}]{metrics-by-seed-4x4.pdf}}
+\caption{CA và ASR theo mô hình và từng seed của đợt 4×4 ban đầu}
 \end{figure}
 
-Các điểm clean, attack và defense theo seed từ run 4×4 lịch sử, cùng tập
+Các điểm clean, attack và defense theo seed từ đợt 4×4 ban đầu, cùng tập
 test cho từng phép đo. Đường nối giúp theo dõi ba mô hình trong một
 seed; clean và attack là hai lượt huấn luyện riêng, còn defense bắt đầu
 từ checkpoint attack. Không trộn các điểm này với E2.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedleft
 Seed
@@ -765,6 +786,7 @@ ASR defense (\%)
 123 & 48,13 & 50,05 & +1,92 & 91,44 & 93,73 & +2,29 \\
 2026 & 48,99 & 48,02 & -0,97 & 96,09 & 89,81 & -6,28 \\
 \end{longtable}
+}
 
 Chênh lệch được tính từ giá trị gốc trước khi làm tròn; số âm ở Δ ASR
 biểu thị ASR giảm. Ở seed 123, CA tăng nhưng ASR cũng tăng: cải thiện CA
@@ -772,34 +794,22 @@ không đồng nghĩa loại bỏ backdoor. Cùng một tập test được dùn
 seed, vì vậy các chênh lệch này là mô tả theo cấu hình chứ không phải
 ước lượng khả năng khái quát trên quần thể test khác.
 
-\section{4.3. Phân tích theo câu hỏi nghiên
-cứu}\label{phuxe2n-tuxedch-theo-cuxe2u-hux1ecfi-nghiuxean-cux1ee9u}
+\section{4.3. Phân tích đối chứng và hiệu quả
+fine-tuning}\label{phuxe2n-tuxedch-ux111ux1ed1i-chux1ee9ng-vuxe0-hiux1ec7u-quux1ea3-fine-tuning}
 
 ASR của attack trung bình 93,47\%, trong khi đối chứng clean là 0,37\%.
 Sau fine-tuning, ASR trung bình là 91,45\%, giảm 2,02 điểm phần trăm so
 với attack. Theo seed 42, 123 và 2026, ASR defense trừ attack lần lượt
 khoảng -2,07, +2,29 và -6,28 điểm phần trăm; seed 123 tăng sau defense.
-Do đó không có bằng chứng backdoor đã được loại bỏ trong cấu hình này.
-CA defense trung bình cao hơn attack 0,77 điểm phần trăm theo các số
-chưa làm tròn; đây là so sánh mô tả, không khẳng định quan hệ nhân quả
-tổng quát.
+CA sau fine-tuning cao hơn trước fine-tuning trung bình 0,77 điểm phần
+trăm. Khoảng tin cậy 95\% theo phân phối t cho chênh lệch ASR ghép cặp
+là {[}-12,67; 8,63{]} điểm phần trăm. Khoảng rộng và chứa 0, nên ba lần
+chạy cung cấp ít thông tin về độ ổn định của mức giảm. ASR còn ở mức cao
+sau cấu hình fine-tuning đã thử. Tập sạch có 2.760 ảnh, batch 128 và 5
+epoch, tương ứng 22 batch mỗi epoch và 110 bước cập nhật với learning
+rate 0,0001. Kết luận áp dụng cho cấu hình này.
 
-\section{4.4. Độ tin cậy và giới
-hạn}\label{ux111ux1ed9-tin-cux1eady-vuxe0-giux1edbi-hux1ea1n}
-
-CA clean ở mức thấp và biến động 39,72--52,50\%. Chỉ có ba seed; mỗi
-seed thay đổi cả phân chia và khởi tạo, dùng cùng test, nên SD không
-phải khoảng tin cậy trên ảnh. Một kiến trúc, target, patch và poison
-rate không đại diện mọi backdoor. Defense dựa trên giả định tập sạch
-đáng tin cậy; chọn checkpoint theo CA validation không đảm bảo ASR thấp.
-Dữ liệu có thể mất cân bằng lớp. Audit riêng không tìm thấy RGB trùng
-hoàn toàn giữa các tập, nhưng chưa loại trừ ảnh gần giống hay kiểm chứng
-độc lập nhãn gốc. Chênh lệch với paper {[}1{]} hoặc {[}2{]} không thể
-diễn giải như tái lập trực tiếp do khác dataset, mô hình và protocol.
-Kết quả thăm dò patch 3×3 được giữ riêng tại
-\href{results-2026-12-09.md}{báo cáo cũ}.
-
-\section{4.5. RQ2 --- Ảnh hưởng của tỷ lệ
+\section{4.4. RQ2 --- Ảnh hưởng của tỷ lệ
 poisoning}\label{rq2-ux1ea3nh-hux1b0ux1edfng-cux1ee7a-tux1ef7-lux1ec7-poisoning}
 
 Run E2 mới dùng cùng commit và ba seed tại các mức 1\%, 5\%, 10\%; không
@@ -808,7 +818,8 @@ mẫu, đơn vị \%) như sau:
 
 \begin{figure}
 \centering
-\includegraphics{e2-poison-counts.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Số ảnh được chọn để
+poisoning trong các run E2}]{e2-poison-counts.pdf}}
 \caption{Số ảnh được chọn để poisoning trong các run E2}
 \end{figure}
 
@@ -816,6 +827,7 @@ Mỗi run E2 có 18.600 ảnh train; ba tỷ lệ tương ứng 186, 930 và 1.8
 được chọn, theo \href{results-e2-ratio.md}{kết quả E2}. Tỷ lệ được tính
 trên toàn bộ train và mẫu được chọn có nhãn gốc non-target.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}rrrrr@{}}
 \toprule\noalign{}
 Tỷ lệ & CA attack & ASR attack & CA defense & ASR defense \\
@@ -827,10 +839,12 @@ Tỷ lệ & CA attack & ASR attack & CA defense & ASR defense \\
 5\% & 46,25 ± 3,50 & 87,20 ± 2,99 & 46,76 ± 2,37 & 85,44 ± 2,08 \\
 10\% & 47,19 ± 1,56 & 93,17 ± 2,88 & 47,50 ± 0,45 & 90,41 ± 1,36 \\
 \end{longtable}
+}
 
 \begin{figure}
 \centering
-\includegraphics{e2-ratio.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={CA và ASR theo tỷ
+lệ poisoning trong E2}]{e2-ratio.pdf}}
 \caption{CA và ASR theo tỷ lệ poisoning trong E2}
 \end{figure}
 
@@ -842,7 +856,8 @@ không phải giá trị đo ngoài miền hợp lệ.
 
 \begin{figure}
 \centering
-\includegraphics{e2-asr-by-seed.pdf}
+\pandocbounded{\includegraphics[keepaspectratio,alt={ASR trước và sau
+fine-tuning theo từng seed của E2}]{e2-asr-by-seed.pdf}}
 \caption{ASR trước và sau fine-tuning theo từng seed của E2}
 \end{figure}
 
@@ -852,30 +867,43 @@ fine-tuning, dù trung bình có thể giảm. Trục tung dùng cùng thang đo
 ba mức.
 
 Trong ba mức đã thử, ASR attack trung bình tăng theo tỷ lệ; riêng mức
-1\% biến thiên lớn giữa các seed (6,73--59,74\%). Các con số là quan sát
-thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean có khác biệt
-ở một số run cùng seed/split, chưa xác định nguyên nhân; tập test đã
-dùng trong nghiên cứu trước nên đây không phải đánh giá cuối độc lập.
-Xem \href{results-e2-ratio.md}{bảng từng run, artifacts và giới hạn};
-cần review chéo trước nghiệm thu.
+1\% biến thiên lớn giữa các seed (6,73--59,74\%). CA của mô hình sạch
+đối chứng từ các nhóm run 1\%, 5\% và 10\% lần lượt là \textbf{45,44 ±
+5,12\%}, \textbf{44,52 ± 4,86\%} và \textbf{45,75 ± 6,36\%}. Các con số
+là quan sát thăm dò, không chứng minh quan hệ tổng quát. Kết quả clean
+có khác biệt ở một số run cùng seed/split, chưa xác định nguyên nhân;
+tập test đã dùng trong nghiên cứu trước nên đây không phải đánh giá cuối
+độc lập. Xem \href{results-e2-ratio.md}{bảng từng run, artifacts và giới
+hạn}.
 
-\section{4.6. Những kết luận không thể rút
-ra}\label{nhux1eefng-kux1ebft-luux1eadn-khuxf4ng-thux1ec3-ruxfat-ra}
+\section{4.5. Độ tin cậy và giới
+hạn}\label{ux111ux1ed9-tin-cux1eady-vuxe0-giux1edbi-hux1ea1n}
 
-Thứ nhất, ASR cao sau defense cho thấy trigger cụ thể vẫn hiệu quả với
-phần lớn ảnh non-target trong tập test của run; nó không cung cấp xác
-suất thất bại của hệ thống ngoài thực tế. Thứ hai, tỷ lệ trung bình của
-ba seed không cho phép khẳng định chênh lệch có ý nghĩa thống kê; báo
-cáo chưa thực hiện kiểm định giả thuyết hay khoảng tin cậy. Thứ ba, kiểm
-tra không có ảnh RGB trùng hoàn toàn không loại trừ ảnh gần giống, cùng
-nguồn cảnh, lỗi nhãn hay sai sót khác trong dữ liệu.
+\textbf{Đối chiếu hai đợt 10\%.} Đợt 4×4 ban đầu có CA/ASR attack trung
+bình \textbf{48,07\% / 93,47\%}. Nhóm E2 10\% đạt \textbf{47,19\% /
+93,17\%}. Hai đợt dùng commit khác nhưng nội dung
+\texttt{src/experiment.py} và \texttt{configs/default.json} giống hệt.
+Với seed 42, artifacts ghi cùng Python 3.11.18 và PyTorch 2.5.1+cpu,
+cùng chỉ số split, mẫu poisoning và manifest đường dẫn/nhãn. Tuy vậy,
+log của mô hình sạch đã khác ở epoch 1. Log CI ghi hai phiên bản runner
+image khác nhau, lần lượt \texttt{20261207.23.1} và
+\texttt{20261129.15.1}. Đây là khác biệt môi trường đã xác minh.
+Metadata hiện có chưa đủ để quy sai lệch cho CPU, số luồng hay một thành
+phần cụ thể. Do vậy, báo cáo giữ hai bảng riêng. Nguồn:
+\href{https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030/job/148961396268}{job
+4×4 seed 42} và
+\href{https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48582086394/job/149278299335}{job
+E2 10\% seed 42}.
 
-Thứ tư, validation được dùng để chọn checkpoint theo CA, không dùng ASR.
-Việc chọn theo CA phù hợp với giả định không dùng nhãn trigger để điều
-chỉnh defense, nhưng cũng có thể chọn checkpoint chưa làm ASR thấp nhất.
-Không thể khẳng định mọi lựa chọn epoch hoặc hyperparameter đều có cùng
-kết quả. Nếu tiếp tục điều chỉnh sau khi quan sát test, cần dành tập
-đánh giá độc lập hoặc mô tả rõ test đã tham gia vòng phát triển.
+\textbf{Giới hạn của diễn giải.} Baseline sạch đạt CA 39,72--52,50\%.
+Mỗi seed thay đổi đồng thời split và khởi tạo, còn tập test dùng chung
+và đã được quan sát trước E2. Khoảng tin cậy trên ba chênh lệch ghép cặp
+mang tính thăm dò. Kết quả áp dụng cho một kiến trúc, một trigger, một
+lớp đích và giả định có tập sạch đáng tin cậy. Audit RGB xác nhận kết
+quả đối chiếu ảnh trùng chính xác, còn ảnh gần giống và tính đúng đắn
+độc lập của nhãn chưa được xác minh. Trải nghiệm thực địa và hiệu quả
+của các cấu hình phòng thủ khác cần đánh giá riêng. Run patch 3×3 được
+lưu tại \href{results-2026-12-09.md}{kết quả thăm dò ban đầu}.
 
 \chapter{Chương 5. Kết luận và hướng phát
 triển}\label{chux1b0ux1a1ng-5.-kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n}
@@ -883,52 +911,46 @@ triển}\label{chux1b0ux1a1ng-5.-kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t
 \section{5.1. Kết luận theo câu hỏi nghiên
 cứu}\label{kux1ebft-luux1eadn-theo-cuxe2u-hux1ecfi-nghiuxean-cux1ee9u}
 
-RQ1 và RQ3: với cấu hình và ba seed đã đo, tấn công đạt ASR cao và clean
-fine-tuning không loại bỏ backdoor; CA clean thấp giới hạn khả năng áp
-dụng. RQ2: trong E2 thăm dò, ASR attack trung bình tăng từ 26,21\% lên
-87,20\% và 93,17\% tại 1\%, 5\% và 10\%; ba seed và test đã dùng trước
-giới hạn kết luận. Cụ thể, CA clean trung bình 45,43\%; poisoning đưa
-ASR trung bình lên 93,47\%; fine-tuning làm ASR trung bình còn 91,45\%,
-trong đó seed 123 tăng. Các quan sát này chỉ áp dụng cho thiết lập được
-mô tả. Các kết quả cần được nhóm review chéo trước khi chốt.
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RQ1.} Trong run 4×4, ASR tăng từ 0,37\% ở CNN-S sạch lên
+  93,47\% ở CNN-S bị tấn công. CA của mô hình sạch đạt 45,43\%, nên kết
+  quả mô tả hành vi backdoor trên một baseline có khả năng phân loại còn
+  hạn chế.
+\item
+  \textbf{RQ2.} Trong E2, ASR attack trung bình lần lượt là 26,21\%,
+  87,20\% và 93,17\% tại 1\%, 5\% và 10\%. Độ biến thiên lớn ở 1\% và sự
+  khác biệt giữa một số mô hình sạch cùng seed/split giới hạn cách diễn
+  giải xu hướng.
+\item
+  \textbf{RQ3.} Sau clean fine-tuning, ASR trung bình của run 4×4 còn
+  91,45\%. Seed 123 có ASR tăng từ 91,44\% lên 93,73\% dù CA cũng tăng.
+  Hành vi backdoor vẫn tồn tại sau phòng thủ trong cấu hình đã khảo sát.
+\end{itemize}
 
 \section{5.2. Hướng phát triển}\label{hux1b0ux1edbng-phuxe1t-triux1ec3n}
-
-Có thể tiếp tục khảo sát nhiều seed, target, patch và kiến trúc, rồi mở
-rộng Tiny ImageNet nếu đủ tài nguyên. Mọi thay đổi phải được chọn trên
-train/validation và đánh giá độc lập; early stopping theo patience chưa
-được thực thi trong các run này.
-
-\section{5.3. Ưu tiên thực hiện
-tiếp}\label{ux1b0u-tiuxean-thux1ef1c-hiux1ec7n-tiux1ebfp}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Chất lượng baseline:} khảo sát lỗi theo lớp, phân bố dữ liệu
-  và đường học trên train/validation để hiểu CA sạch thấp; mọi lựa chọn
-  cải tiến dựa trên validation và được báo cáo cùng config.
+  \textbf{Đánh giá baseline VGG-S.} Ưu tiên nâng chất lượng nhận dạng
+  trên dữ liệu sạch và dùng validation để chẩn đoán lỗi theo lớp. So
+  sánh theo cùng cách chia dữ liệu. Khi thay đổi nhiều yếu tố huấn
+  luyện, có thể bổ sung đối chứng để ước lượng phần ảnh hưởng của từng
+  yếu tố.
 \item
-  \textbf{Đánh giá defense:} nếu thay đổi quy tắc chọn checkpoint hoặc
-  thêm early stopping, ghi rõ patience, tiêu chí và seed; chạy lại đầy
-  đủ thay vì gán kết quả 4×4 cũ cho quy trình mới.
+  \textbf{Đánh giá phòng thủ.} Đo độ nhạy của clean fine-tuning theo
+  learning rate và số epoch, với tiêu chí lựa chọn định trước trên
+  validation. Sau đó đối chiếu Fine-Pruning {[}2{]} trên cùng checkpoint
+  và cùng tập dữ liệu sạch.
 \item
-  \textbf{Tính vững:} mở rộng có kế hoạch theo seed, target, vị trí và
-  kích thước patch, tách riêng thay đổi của split và khởi tạo khi muốn
-  phân tích từng nguồn biến thiên.
-\item
-  \textbf{Dữ liệu và truy vết:} xác minh nguồn tập sạch, rà ảnh gần
-  giống và nhãn theo phương pháp phù hợp; lưu manifest, metrics,
-  checkpoint và môi trường để reviewer có thể đối chiếu.
-\item
-  \textbf{Bàn giao:} review chéo bảng, hình, tài liệu tham khảo và lệnh
-  chạy; lưu artifacts cần thiết tại vị trí có thời hạn truy cập phù hợp,
-  ghi rõ rủi ro chưa giải quyết.
+  \textbf{Tăng độ tin cậy.} Lặp trên môi trường được ghim rõ phiên bản
+  hệ điều hành, thư viện, số luồng và ghi dấu vết thứ tự dữ liệu. Tách
+  biến thiên do chia dữ liệu và khởi tạo, rồi dành một tập đánh giá độc
+  lập cho các cấu hình tiếp theo.
 \end{enumerate}
-
-Những mục này là đề xuất cho công việc tiếp theo, chưa phải kết quả đã
-đo hoặc bằng chứng đã hoàn tất.
 
 \chapter{Tài liệu tham khảo}\label{tuxe0i-liux1ec7u-tham-khux1ea3o}
 
