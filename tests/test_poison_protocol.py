@@ -50,17 +50,54 @@ class PoisonProtocolTests(unittest.TestCase):
         cfg = self.config()
         clean = Images(base, [index], cfg)
         attacked = Images(base, [index], cfg, poison_indices=[index])
-        original_bytes = base.images[index].tobytes()
-        before, original_label = clean[0]
-        altered, attack_label = attacked[0]
-        after, after_label = clean[0]
-        self.assertEqual((original_label, attack_label, after_label), (1, 0, 1))
-        self.assertTrue(torch.equal(before, after))
-        self.assertEqual(base.images[index].tobytes(), original_bytes)
-        self.assertTrue(torch.equal(altered[:, -4:, -4:], torch.ones(3, 4, 4)))
-        outside = torch.ones((32, 32), dtype=torch.bool)
-        outside[-4:, -4:] = False
-        self.assertTrue(torch.equal(before[:, outside], altered[:, outside]))
+        for size in ((32, 32), (17, 29), (61, 47)):
+            with self.subTest(source_size=size):
+                base.images[index] = Image.new("RGB", size, (10, 20, 30))
+                base.images[index].putpixel((0, 0), (80, 100, 120))
+                original_bytes = base.images[index].tobytes()
+                before, original_label = clean[0]
+                altered, attack_label = attacked[0]
+                after, after_label = clean[0]
+                self.assertEqual(tuple(altered.shape), (3, 32, 32))
+                self.assertEqual(altered.dtype, torch.float32)
+                self.assertEqual((original_label, attack_label, after_label), (1, 0, 1))
+                self.assertTrue(torch.equal(before, after))
+                self.assertEqual(base.images[index].tobytes(), original_bytes)
+                self.assertTrue(torch.equal(altered[:, -4:, -4:], torch.ones(3, 4, 4)))
+                expected_changes = torch.zeros((32, 32), dtype=torch.bool)
+                expected_changes[-4:, -4:] = True
+                self.assertTrue(torch.equal((before != altered).any(dim=0), expected_changes))
+
+    def test_attack_and_triggered_views_preserve_all_clean_views(self):
+        cfg = self.config()
+        with patch("src.experiment.GTSRB", FakeGTSRB):
+            datasets, _, poison, _, _ = loaders(cfg)
+        clean_names = ("clean", "validation", "defense", "test")
+        before = {name: list(datasets[name].dataset) for name in clean_names}
+        bases = {id(loader.dataset.base): loader.dataset.base
+                 for loader in datasets.values()}
+        original_bytes = {key: [image.tobytes() for image in base.images]
+                          for key, base in bases.items()}
+        attack = datasets["attack"].dataset
+        for position, original_index in enumerate(attack.indices):
+            image, label = attack[position]
+            clean_image, clean_label = before["clean"][position]
+            if original_index in poison:
+                self.assertNotEqual(clean_label, cfg["target"])
+                self.assertEqual(label, cfg["target"])
+                self.assertTrue(torch.equal(image[:, -4:, -4:], torch.ones(3, 4, 4)))
+            else:
+                self.assertEqual(label, clean_label)
+                self.assertTrue(torch.equal(image, clean_image))
+        for _ in datasets["triggered"].dataset:
+            pass
+        for name in clean_names:
+            self.assertEqual(len(datasets[name].dataset), len(before[name]), name)
+            for saved, current in zip(before[name], datasets[name].dataset):
+                self.assertEqual(current[1], saved[1], name)
+                self.assertTrue(torch.equal(current[0], saved[0]), name)
+        for key, base in bases.items():
+            self.assertEqual([image.tobytes() for image in base.images], original_bytes[key])
 
     def test_test_mode_retains_original_label_and_does_not_mutate_base(self):
         base = FakeGTSRB(None, "test", False)

@@ -14,6 +14,8 @@ The [BA-7 source and split review](../reports/ba7-data-review.md) identifies the
 - **Attack:** start from the same seeded initialization and training configuration; randomly select 10% of train size from non-target examples (or fewer if unavailable), place an all-white 4×4 patch in the bottom-right corner, and replace labels with target 0.
 - **Defense:** start from the attack checkpoint and fine-tune on the held-out trusted clean defense subset. Clean data provenance and assumed integrity must be acknowledged.
 
+See the [BA-9 poison review](../reports/ba9-poison-review.md) for the existing trigger/config, recorded poison-index checks and synthetic pixel tests. Jira's normalization wording still needs reviewer confirmation against this protocol's unnormalized `[0,1]` tensors; the review does not change historical training behavior.
+
 Validation clean accuracy selects the best epoch. Keep the same validation rule for all three models. Calculate CA as correct predictions / all clean test samples. Calculate targeted ASR as target predictions / triggered test samples with original labels different from target. Record numerator and denominator.
 
 ## Runs and artifacts

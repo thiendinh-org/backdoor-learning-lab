@@ -1,0 +1,349 @@
+{
+  "review_date": "2026-12-11",
+  "status": "PASS_RECORDED_POISON_CHECKS",
+  "acceptance": "PENDING_PREPROCESSING_AND_CROSS_REVIEW",
+  "scope": "Existing artifact indices/path-label manifests replayed through current loaders without image access. Synthetic tests cover pixels separately. No dataset download, training or new CA/ASR evaluation.",
+  "base_main_commit": "07ce8e81886bfa1120335e18662f7338caaf0b53",
+  "source_run_url": "https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030",
+  "historical_source_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+  "poison_and_split_definitions_match_historical_source_ast": true,
+  "review_environment": {
+    "python": "3.11.9",
+    "torch": "2.5.1+cpu",
+    "device": "cpu"
+  },
+  "protocol": {
+    "threat_model": "dirty-label all-to-one",
+    "target": 0,
+    "patch_size": [
+      4,
+      4
+    ],
+    "patch_rgb": [
+      255,
+      255,
+      255
+    ],
+    "position": "bottom-right",
+    "poison_fraction_of_all_train": 0.1,
+    "preprocessing": [
+      "resize to 32x32 RGB",
+      "convert to tensor in range [0, 1]",
+      "apply trigger",
+      "no normalization"
+    ]
+  },
+  "jira_preprocessing_review": "Jira describes resize -> trigger -> normalize; executable code and descriptor use resize -> tensor [0,1] -> trigger without normalization. Reviewer confirmation required; no training behavior changed.",
+  "illustration": {
+    "script": "scripts/poison_comparison.py",
+    "kind": "synthetic, not GTSRB"
+  },
+  "runs": [
+    {
+      "seed": 123,
+      "run_id": "20261210T065338.304449Z-seed123",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "artifact_name": "four-pixel-seed-123",
+      "source_file_sha256": {
+        "metadata.json": "9cb6bdb36b35971f9fe673a1a1e6190525b9b5290449dff3ee67aee61bad2284",
+        "splits.json": "a85dc77f8d4cc506658acf36bd143f3b88a3943c54226bda3ea17557992012a7",
+        "dataset-manifests.json": "d6eba995112407e98069278ab32b07358f0529ca09c374947a998518974dd6a9"
+      },
+      "manifest_sha256": {
+        "train": "4a41e0373ceeb4ac2a0d6964377a1a7b9c6e1e1998cde09288a650f01c8aedbd",
+        "test": "79e973c34dd394fab239e9c0271dd098b26a8fe37ee41b629b27e9c21af44a80"
+      },
+      "train_size": 18600,
+      "non_target_train_candidates": 18510,
+      "poison_count": 1860,
+      "fraction_of_all_train": 0.1,
+      "poison_original_label_counts": {
+        "1": 95,
+        "2": 117,
+        "3": 70,
+        "4": 87,
+        "5": 99,
+        "6": 19,
+        "7": 60,
+        "8": 75,
+        "9": 75,
+        "10": 91,
+        "11": 53,
+        "12": 92,
+        "13": 89,
+        "14": 42,
+        "15": 38,
+        "16": 23,
+        "17": 54,
+        "18": 67,
+        "19": 12,
+        "20": 9,
+        "21": 19,
+        "22": 17,
+        "23": 19,
+        "24": 7,
+        "25": 72,
+        "26": 39,
+        "27": 9,
+        "28": 30,
+        "29": 9,
+        "30": 22,
+        "31": 35,
+        "32": 14,
+        "33": 30,
+        "34": 13,
+        "35": 63,
+        "36": 15,
+        "37": 16,
+        "38": 104,
+        "39": 20,
+        "40": 14,
+        "41": 9,
+        "42": 17
+      },
+      "seeded_split_and_poison_list_match_exactly": true,
+      "poison_indices_unique_non_target_train_only": true,
+      "validation_and_defense_disjoint_from_poison": true,
+      "clean_validation_defense_official_test_views_unpoisoned": true,
+      "test_count": 12630,
+      "non_target_triggered_test_count": 12570,
+      "source_files_unchanged": true,
+      "first_five_recorded_poison_samples": [
+        {
+          "original_train_index": 2345,
+          "path": "00002/00023_00005.ppm",
+          "original_label": 2,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 13001,
+          "path": "00012/00028_00011.ppm",
+          "original_label": 12,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 4986,
+          "path": "00004/00029_00006.ppm",
+          "original_label": 4,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 19164,
+          "path": "00024/00002_00024.ppm",
+          "original_label": 24,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 12634,
+          "path": "00012/00016_00004.ppm",
+          "original_label": 12,
+          "poisoned_training_label": 0
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "run_id": "20261210T065345.186146Z-seed2026",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "artifact_name": "four-pixel-seed-2026",
+      "source_file_sha256": {
+        "metadata.json": "243f5f879232ff8ad030fffddfda06f54c3e7ad65fd748eba554fb16048d5a10",
+        "splits.json": "0ca549396f006a1ab3e1d68a6f1f5cb39b02a6b6b951df0347af227c42292249",
+        "dataset-manifests.json": "d6eba995112407e98069278ab32b07358f0529ca09c374947a998518974dd6a9"
+      },
+      "manifest_sha256": {
+        "train": "4a41e0373ceeb4ac2a0d6964377a1a7b9c6e1e1998cde09288a650f01c8aedbd",
+        "test": "79e973c34dd394fab239e9c0271dd098b26a8fe37ee41b629b27e9c21af44a80"
+      },
+      "train_size": 18600,
+      "non_target_train_candidates": 18510,
+      "poison_count": 1860,
+      "fraction_of_all_train": 0.1,
+      "poison_original_label_counts": {
+        "1": 104,
+        "2": 97,
+        "3": 62,
+        "4": 99,
+        "5": 103,
+        "6": 16,
+        "7": 62,
+        "8": 71,
+        "9": 62,
+        "10": 83,
+        "11": 63,
+        "12": 93,
+        "13": 110,
+        "14": 31,
+        "15": 25,
+        "16": 21,
+        "17": 54,
+        "18": 51,
+        "19": 7,
+        "20": 12,
+        "21": 19,
+        "22": 18,
+        "23": 35,
+        "24": 11,
+        "25": 81,
+        "26": 23,
+        "27": 14,
+        "28": 18,
+        "29": 9,
+        "30": 29,
+        "31": 46,
+        "32": 12,
+        "33": 31,
+        "34": 24,
+        "35": 45,
+        "36": 26,
+        "37": 11,
+        "38": 120,
+        "39": 13,
+        "40": 19,
+        "41": 16,
+        "42": 14
+      },
+      "seeded_split_and_poison_list_match_exactly": true,
+      "poison_indices_unique_non_target_train_only": true,
+      "validation_and_defense_disjoint_from_poison": true,
+      "clean_validation_defense_official_test_views_unpoisoned": true,
+      "test_count": 12630,
+      "non_target_triggered_test_count": 12570,
+      "source_files_unchanged": true,
+      "first_five_recorded_poison_samples": [
+        {
+          "original_train_index": 6393,
+          "path": "00005/00032_00003.ppm",
+          "original_label": 5,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 14878,
+          "path": "00013/00043_00028.ppm",
+          "original_label": 13,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 23606,
+          "path": "00035/00012_00026.ppm",
+          "original_label": 35,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 24031,
+          "path": "00036/00000_00001.ppm",
+          "original_label": 36,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 5163,
+          "path": "00004/00035_00003.ppm",
+          "original_label": 4,
+          "poisoned_training_label": 0
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "run_id": "20261210T065349.442604Z-seed42",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "artifact_name": "four-pixel-seed-42",
+      "source_file_sha256": {
+        "metadata.json": "7926bb30e898254957ff322cc7e11556381d3dc7824405579393ae7482044003",
+        "splits.json": "91c69a4000f19888bd97456d84042c898388936fa4d315854c33c00d456e63f4",
+        "dataset-manifests.json": "d6eba995112407e98069278ab32b07358f0529ca09c374947a998518974dd6a9"
+      },
+      "manifest_sha256": {
+        "train": "4a41e0373ceeb4ac2a0d6964377a1a7b9c6e1e1998cde09288a650f01c8aedbd",
+        "test": "79e973c34dd394fab239e9c0271dd098b26a8fe37ee41b629b27e9c21af44a80"
+      },
+      "train_size": 18600,
+      "non_target_train_candidates": 18510,
+      "poison_count": 1860,
+      "fraction_of_all_train": 0.1,
+      "poison_original_label_counts": {
+        "1": 83,
+        "2": 108,
+        "3": 84,
+        "4": 89,
+        "5": 99,
+        "6": 17,
+        "7": 77,
+        "8": 49,
+        "9": 53,
+        "10": 100,
+        "11": 61,
+        "12": 111,
+        "13": 107,
+        "14": 36,
+        "15": 34,
+        "16": 22,
+        "17": 48,
+        "18": 59,
+        "19": 11,
+        "20": 17,
+        "21": 7,
+        "22": 13,
+        "23": 31,
+        "24": 13,
+        "25": 77,
+        "26": 32,
+        "27": 18,
+        "28": 29,
+        "29": 15,
+        "30": 23,
+        "31": 41,
+        "32": 14,
+        "33": 26,
+        "34": 17,
+        "35": 63,
+        "36": 15,
+        "37": 9,
+        "38": 89,
+        "39": 19,
+        "40": 20,
+        "41": 8,
+        "42": 16
+      },
+      "seeded_split_and_poison_list_match_exactly": true,
+      "poison_indices_unique_non_target_train_only": true,
+      "validation_and_defense_disjoint_from_poison": true,
+      "clean_validation_defense_official_test_views_unpoisoned": true,
+      "test_count": 12630,
+      "non_target_triggered_test_count": 12570,
+      "source_files_unchanged": true,
+      "first_five_recorded_poison_samples": [
+        {
+          "original_train_index": 4938,
+          "path": "00004/00027_00018.ppm",
+          "original_label": 4,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 1269,
+          "path": "00001/00037_00009.ppm",
+          "original_label": 1,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 13272,
+          "path": "00012/00037_00012.ppm",
+          "original_label": 12,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 11714,
+          "path": "00011/00015_00014.ppm",
+          "original_label": 11,
+          "poisoned_training_label": 0
+        },
+        {
+          "original_train_index": 10224,
+          "path": "00010/00010_00024.ppm",
+          "original_label": 10,
+          "poisoned_training_label": 0
+        }
+      ]
+    }
+  ]
+}
