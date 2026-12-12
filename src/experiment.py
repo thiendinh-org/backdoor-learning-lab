@@ -20,6 +20,10 @@ from torchvision.datasets import GTSRB
 from torchvision.transforms import functional as TF
 
 
+OPTIMIZER_CLASS = torch.optim.Adam
+LOSS_CLASS = nn.CrossEntropyLoss
+
+
 class CNN(nn.Module):
     def __init__(self):
         super().__init__()
@@ -138,8 +142,8 @@ def train(model, loader, validation, cfg, device, epochs, lr, patience=None):
     # Disabled by default so historical runs retain their original behavior.
     if patience is not None and (type(patience) is not int or patience < 1):
         raise ValueError('patience must be a positive integer or None')
-    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
-    criterion = nn.CrossEntropyLoss()
+    optimizer = OPTIMIZER_CLASS(model.parameters(), lr=lr)
+    criterion = LOSS_CLASS()
     best, best_state, history = -1.0, None, []
     stale_epochs = 0
     for epoch in range(epochs):
@@ -202,7 +206,9 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         commit = None
     metadata = {'run_id': run_id, 'config': cfg, 'git_commit': commit, 'python': platform.python_version(),
-                'torch': torch.__version__, 'device': str(device), 'split_sizes': {k: len(v) for k, v in splits.items()},
+                'torch': torch.__version__, 'device': str(device),
+                'optimizer': OPTIMIZER_CLASS.__name__, 'loss_function': LOSS_CLASS.__name__,
+                'split_sizes': {k: len(v) for k, v in splits.items()},
                 'poison_count': len(poison), 'test_count': len(ds['test'].dataset), 'non_target_test_count': len(ds['triggered'].dataset)}
     (out / 'metadata.json').write_text(json.dumps(metadata, indent=2), encoding='utf8')
     (out / 'dataset-manifests.json').write_text(json.dumps({'train': train_manifest, 'test': test_manifest}), encoding='utf8')

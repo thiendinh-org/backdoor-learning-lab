@@ -1,0 +1,169 @@
+{
+  "review_date": "2026-12-11",
+  "acceptance": "PENDING_BA7_AND_CROSS_REVIEW",
+  "status": "PASS_RECORDED_BASELINE_CHECKS",
+  "scope": "Existing clean checkpoint, metadata, history and CSV verification only; no new GTSRB training or image re-evaluation. Best epoch is derived from history, not checkpoint-per-epoch replay; historical optimizer/loss are inferred from recorded source, not backfilled into original metadata.",
+  "source_run_url": "https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030",
+  "historical_source": "https://github.com/thiendinh-org/backdoor-learning-lab/blob/07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0/src/experiment.py",
+  "checkpoint_reload_environment": {
+    "python": "3.11.9",
+    "torch": "2.5.1+cpu",
+    "device": "cpu"
+  },
+  "new_run_metadata_fields": {
+    "optimizer": "Adam",
+    "loss_function": "CrossEntropyLoss"
+  },
+  "results": [
+    {
+      "seed": 42,
+      "run_id": "20261210T065349.442604Z-seed42",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "training_config": {
+        "epochs": 20,
+        "lr": 0.001,
+        "batch_size": 128
+      },
+      "recorded_runtime": {
+        "python": "3.11.18",
+        "torch": "2.5.1+cpu",
+        "device": "cpu"
+      },
+      "optimizer": {
+        "name": "Adam",
+        "evidence": "train() at recorded source commit",
+        "present_in_original_metadata": false
+      },
+      "loss_function": {
+        "name": "CrossEntropyLoss",
+        "evidence": "train() at recorded source commit",
+        "present_in_original_metadata": false
+      },
+      "clean_history_epochs": 20,
+      "first_best_validation_epoch_from_history": 20,
+      "best_validation_ca_from_history": 0.43068181818181817,
+      "last_validation_ca_from_history": 0.43068181818181817,
+      "history_rows_match_published_csv": true,
+      "recorded_clean_test_ca": {
+        "correct": 5565,
+        "n": 12630,
+        "fraction": 0.44061757719714967
+      },
+      "checkpoint": "20261210T065349.442604Z-seed42/clean.pt",
+      "checkpoint_sha256": "577124d9e99a516c1d7e8ea8cc3f79bf22d41c58b4c53c316972a44ff0ef26e2",
+      "checkpoint_hash_matches_published_csv": true,
+      "checkpoint_strict_reload": true,
+      "synthetic_logits_shape": [
+        4,
+        43
+      ],
+      "synthetic_logits_finite": true,
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "split_evidence": "BA-7 review of these same run IDs; partition/track/seed checks passed"
+    },
+    {
+      "seed": 123,
+      "run_id": "20261210T065338.304449Z-seed123",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "training_config": {
+        "epochs": 20,
+        "lr": 0.001,
+        "batch_size": 128
+      },
+      "recorded_runtime": {
+        "python": "3.11.18",
+        "torch": "2.5.1+cpu",
+        "device": "cpu"
+      },
+      "optimizer": {
+        "name": "Adam",
+        "evidence": "train() at recorded source commit",
+        "present_in_original_metadata": false
+      },
+      "loss_function": {
+        "name": "CrossEntropyLoss",
+        "evidence": "train() at recorded source commit",
+        "present_in_original_metadata": false
+      },
+      "clean_history_epochs": 20,
+      "first_best_validation_epoch_from_history": 19,
+      "best_validation_ca_from_history": 0.3933712121212121,
+      "last_validation_ca_from_history": 0.38238636363636364,
+      "history_rows_match_published_csv": true,
+      "recorded_clean_test_ca": {
+        "correct": 5017,
+        "n": 12630,
+        "fraction": 0.3972288202692003
+      },
+      "checkpoint": "20261210T065338.304449Z-seed123/clean.pt",
+      "checkpoint_sha256": "7294f01c558ea6df8b682ef1c7ea17be49806a38a3337204587f45e05fbd4338",
+      "checkpoint_hash_matches_published_csv": true,
+      "checkpoint_strict_reload": true,
+      "synthetic_logits_shape": [
+        4,
+        43
+      ],
+      "synthetic_logits_finite": true,
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "split_evidence": "BA-7 review of these same run IDs; partition/track/seed checks passed"
+    },
+    {
+      "seed": 2026,
+      "run_id": "20261210T065345.186146Z-seed2026",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "training_config": {
+        "epochs": 20,
+        "lr": 0.001,
+        "batch_size": 128
+      },
+      "recorded_runtime": {
+        "python": "3.11.18",
+        "torch": "2.5.1+cpu",
+        "device": "cpu"
+      },
+      "optimizer": {
+        "name": "Adam",
+        "evidence": "train() at recorded source commit",
+        "present_in_original_metadata": false
+      },
+      "loss_function": {
+        "name": "CrossEntropyLoss",
+        "evidence": "train() at recorded source commit",
+        "present_in_original_metadata": false
+      },
+      "clean_history_epochs": 20,
+      "first_best_validation_epoch_from_history": 20,
+      "best_validation_ca_from_history": 0.4609848484848485,
+      "last_validation_ca_from_history": 0.4609848484848485,
+      "history_rows_match_published_csv": true,
+      "recorded_clean_test_ca": {
+        "correct": 6631,
+        "n": 12630,
+        "fraction": 0.5250197941409342
+      },
+      "checkpoint": "20261210T065345.186146Z-seed2026/clean.pt",
+      "checkpoint_sha256": "425a5245e698032fdb2569ae837613d5c682627a0fb9f15621e0093db5ff4e9e",
+      "checkpoint_hash_matches_published_csv": true,
+      "checkpoint_strict_reload": true,
+      "synthetic_logits_shape": [
+        4,
+        43
+      ],
+      "synthetic_logits_finite": true,
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "split_evidence": "BA-7 review of these same run IDs; partition/track/seed checks passed"
+    }
+  ]
+}

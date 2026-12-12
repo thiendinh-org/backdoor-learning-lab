@@ -42,6 +42,18 @@ class FineTuningPipelineTests(unittest.TestCase):
         self.addCleanup(torch.set_num_threads, previous_threads)
         training = False
         calls = []
+        optimizer_classes, loss_classes = [], []
+
+        class RecordedAdam(torch.optim.Adam):
+            def __init__(self, *args, **kwargs):
+                optimizer_classes.append(type(self).__name__)
+                super().__init__(*args, **kwargs)
+
+        class RecordedCrossEntropy(torch.nn.CrossEntropyLoss):
+            def __init__(self, *args, **kwargs):
+                loss_classes.append(type(self).__name__)
+                super().__init__(*args, **kwargs)
+
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             datasets = {name: SyntheticGTSRB(root, name, lambda: training) for name in ('train', 'test')}
@@ -85,6 +97,8 @@ class FineTuningPipelineTests(unittest.TestCase):
             with patch('sys.argv', arguments), \
                     patch.object(experiment, 'GTSRB', side_effect=lambda root, split, download: datasets[split]), \
                     patch.object(torch.cuda, 'is_available', return_value=False), \
+                    patch.object(experiment, 'OPTIMIZER_CLASS', RecordedAdam), \
+                    patch.object(experiment, 'LOSS_CLASS', RecordedCrossEntropy), \
                     patch.object(torch, 'load', wraps=real_load) as load_checkpoint, \
                     patch.object(experiment, 'train', side_effect=train_and_check), \
                     contextlib.redirect_stdout(io.StringIO()):
@@ -100,6 +114,8 @@ class FineTuningPipelineTests(unittest.TestCase):
             run_dir = next(output.iterdir())
             metadata = json.loads((run_dir / 'metadata.json').read_text(encoding='utf8'))
             self.assertEqual(metadata['run_id'], run_dir.name)
+            self.assertEqual(optimizer_classes, [metadata['optimizer']] * 3)
+            self.assertEqual(loss_classes, [metadata['loss_function']] * 3)
             for key, value in config.items():
                 self.assertEqual(metadata['config'][key], value)
             history = json.loads((run_dir / 'defense-history.json').read_text(encoding='utf8'))
