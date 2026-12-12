@@ -3,12 +3,14 @@ on:
   push:
     branches: [main]
     paths:
+      - README.md
       - scripts/check_environment.py
       - scripts/smoke_test.py
       - requirements.txt
       - .github/workflows/setup-smoke.yml
   pull_request:
     paths:
+      - README.md
       - scripts/check_environment.py
       - scripts/smoke_test.py
       - requirements.txt
