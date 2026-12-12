@@ -6,6 +6,8 @@ Status: protocol for the existing single-ratio runs; measured results are record
 
 Use torchvision GTSRB train and official test partitions. The training partition is split by class and original track into train, clean validation and clean defense subsets, approximately 70/20/10 by track, with a fixed seed per run. All frames of a track stay in one subset. Verify class/track counts and inspect sample identifiers; image-level duplicates outside track are not automatically detected. Test remains untouched by training and checkpoint selection. Resize RGB images to 32×32 with torchvision's resize and convert to float [0,1], without normalization.
 
+The [BA-7 source and split review](../reports/ba7-data-review.md) identifies the pinned loader's archive selection, observed counts, sample trace and verification limits. Preserve that dataset variant when describing or comparing these runs, rather than referring to an unspecified GTSRB training release.
+
 ## Conditions
 
 - **Clean:** train the CNN with original labels and images.

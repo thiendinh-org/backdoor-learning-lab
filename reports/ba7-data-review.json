@@ -1,0 +1,175 @@
+{
+  "review_date": "2026-12-11",
+  "acceptance": "PENDING_CROSS_REVIEW",
+  "recorded_manifest_checks": "PASS",
+  "scope": "Review recorded path/label manifests and split indices; no new dataset download, image-content hashing or training. Sample paths reconstructed from stored subset positions, seed and matching manifest hashes.",
+  "source_run_url": "https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48490946030",
+  "loader_audit_url": "https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48586049953",
+  "torchvision_version_inspected": "0.20.1+cpu",
+  "torchvision_source": "https://github.com/pytorch/vision/blob/v0.20.1/torchvision/datasets/gtsrb.py",
+  "benchmark_source": "https://github.com/houbensebastian/GermanTrafficSignBenchmarks/tree/f0f443544a7ae09d4e1c1b985709f991fbfc510b",
+  "archive_catalog": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/published-archive.html",
+  "training_variant": "IJCNN 2011 competition training archive selected by torchvision, not GTSRB_Final_Training_Images.zip",
+  "archive_integrity_scope": "Expected MD5 values from the loader source; no ZIP was downloaded or re-hashed during this review.",
+  "archives": [
+    {
+      "role": "train",
+      "filename": "GTSRB-Training_fixed.zip",
+      "url": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/GTSRB-Training_fixed.zip",
+      "expected_md5_from_torchvision": "513f3c79a4c5141765e10e952eaa2478"
+    },
+    {
+      "role": "test_images",
+      "filename": "GTSRB_Final_Test_Images.zip",
+      "url": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/GTSRB_Final_Test_Images.zip",
+      "expected_md5_from_torchvision": "c7e4e6327067d32654124b0fe9e82185"
+    },
+    {
+      "role": "test_labels",
+      "filename": "GTSRB_Final_Test_GT.zip",
+      "url": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/GTSRB_Final_Test_GT.zip",
+      "expected_md5_from_torchvision": "fe31e9c9270bbcd7b84b7f21a9d9d9e5"
+    }
+  ],
+  "train_count": 26640,
+  "test_count": 12630,
+  "class_count": 43,
+  "label_range": [
+    0,
+    42
+  ],
+  "train_track_count": 888,
+  "manifest_sha256": {
+    "train": "4a41e0373ceeb4ac2a0d6964377a1a7b9c6e1e1998cde09288a650f01c8aedbd",
+    "test": "79e973c34dd394fab239e9c0271dd098b26a8fe37ee41b629b27e9c21af44a80"
+  },
+  "recorded_batch_shape": [
+    128,
+    3,
+    32,
+    32
+  ],
+  "recorded_batch_dtype": "torch.float32",
+  "sample_image_sha256": "7fefd809e46072c2489a853e366bb56652b85d6b25eb3b1a55cc84f7c66967b7",
+  "sample_trace": [
+    {
+      "train_subset_position": 0,
+      "original_train_index": 60,
+      "path": "00000/00002_00000.ppm",
+      "label": 0,
+      "track": "00002"
+    },
+    {
+      "train_subset_position": 90,
+      "original_train_index": 1350,
+      "path": "00001/00040_00000.ppm",
+      "label": 1,
+      "track": "00040"
+    },
+    {
+      "train_subset_position": 1140,
+      "original_train_index": 3000,
+      "path": "00002/00045_00000.ppm",
+      "label": 2,
+      "track": "00045"
+    },
+    {
+      "train_subset_position": 2190,
+      "original_train_index": 3300,
+      "path": "00003/00005_00000.ppm",
+      "label": 3,
+      "track": "00005"
+    },
+    {
+      "train_subset_position": 2880,
+      "original_train_index": 4680,
+      "path": "00004/00019_00000.ppm",
+      "label": 4,
+      "track": "00019"
+    }
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "run_id": "20261210T065349.442604Z-seed42",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "track_counts": {
+        "train": 620,
+        "validation": 176,
+        "defense": 92
+      },
+      "all_43_labels_in_each_split": true,
+      "training_partition_exact": true,
+      "tracks_disjoint": true,
+      "seeded_split_reconstructed": true,
+      "poison_count": 1860,
+      "defense_disjoint_from_poison": true
+    },
+    {
+      "seed": 123,
+      "run_id": "20261210T065338.304449Z-seed123",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "track_counts": {
+        "train": 620,
+        "validation": 176,
+        "defense": 92
+      },
+      "all_43_labels_in_each_split": true,
+      "training_partition_exact": true,
+      "tracks_disjoint": true,
+      "seeded_split_reconstructed": true,
+      "poison_count": 1860,
+      "defense_disjoint_from_poison": true
+    },
+    {
+      "seed": 2026,
+      "run_id": "20261210T065345.186146Z-seed2026",
+      "git_commit": "07e22b2015b84e7c1f17ca7aebe4e9eb6e0bdce0",
+      "split_sizes": {
+        "train": 18600,
+        "validation": 5280,
+        "defense": 2760
+      },
+      "track_counts": {
+        "train": 620,
+        "validation": 176,
+        "defense": 92
+      },
+      "all_43_labels_in_each_split": true,
+      "training_partition_exact": true,
+      "tracks_disjoint": true,
+      "seeded_split_reconstructed": true,
+      "poison_count": 1860,
+      "defense_disjoint_from_poison": true
+    }
+  ],
+  "exact_rgb_audit": {
+    "url": "https://github.com/thiendinh-org/backdoor-learning-lab/actions/runs/48493770891",
+    "split_pairs": 18,
+    "pairs_with_nonzero_overlap": 0,
+    "scope": "Previously recorded exact decoded RGB audit; does not detect near duplicates or all forms of leakage."
+  },
+  "usage_terms": {
+    "status": "NOT_CONFIRMED",
+    "scope": "The primary pages and example-code README inspected do not establish explicit image redistribution terms; no third-party mirror license was adopted."
+  },
+  "existing_unit_tests": {
+    "command": "python -m unittest discover -s tests -p test_experiment.py -v",
+    "result": "PASS",
+    "tests": 9
+  },
+  "sample_visual_review": {
+    "scope": "Existing five-image PNG viewed directly; low-resolution illustration, not independent verification of all ground-truth labels or a PPM pixel comparison.",
+    "independent_acceptance": "PENDING"
+  }
+}

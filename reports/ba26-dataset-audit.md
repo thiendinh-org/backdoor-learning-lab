@@ -4,6 +4,8 @@ Nguồn: [Actions run 48490946030](https://github.com/thiendinh-org/backdoor-lea
 
 Trong manifest, train gốc có **26,640** ảnh, test có **12,630** ảnh; cả hai có nhãn 0–42. Train gốc có 888 khóa (nhãn, tiền tố track) khác nhau theo quy tắc tên tệp của pipeline. Split theo seed 42 có 18,600 train, 5,280 validation, 2,760 defense. Số lượng là quan sát từ run này, không suy diễn tổng số ảnh của các biến thể phân phối khác.
 
+[Rà soát nguồn BA-7](ba7-data-review.md) bổ sung tên gói/checksum kỳ vọng từ loader đã ghim, phân biệt phiên bản training, truy vết năm mẫu và kiểm tra split ba seed; không thay dữ liệu hay số liệu ở bảng này. Khi dẫn số lượng ở đây, dùng đúng gói được hồ sơ đó xác định.
+
 | Nhãn | Train gốc | Test |
 | ---: | ---: | ---: |
 | 0 | 150 | 60 |
